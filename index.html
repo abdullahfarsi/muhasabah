@@ -4,6 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhasabah — Daily Moral Reflection</title>
+  <meta name="description" content="A free, ad-free 2-minute daily self-reflection and character-building journal rooted in 10 Quranic values. Available in 9 languages." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4332'/%3E%3Cpath d='M16 5L19.2 12.8L27 16L19.2 19.2L16 27L12.8 19.2L5 16L12.8 12.8L16 5Z' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23C5A059'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Link Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Muhasabah" />
+  <meta property="og:title" content="Muhasabah — Daily Moral Reflection" />
+  <meta property="og:description" content="A free, ad-free 2-minute daily self-reflection and character-building journal rooted in 10 Quranic values. Available in 9 languages." />
+  <meta property="og:url" content="https://abdullahfarsi.github.io/muhasabah/" />
+  <meta property="og:image" content="https://abdullahfarsi.github.io/muhasabah/og-preview.png" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Muhasabah — Daily Moral Reflection" />
+  <meta name="twitter:description" content="A free, ad-free 2-minute daily self-reflection and character-building journal rooted in 10 Quranic values. Available in 9 languages." />
+  <meta name="twitter:image" content="https://abdullahfarsi.github.io/muhasabah/og-preview.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -230,7 +248,7 @@
           </button>
         </nav>
 
-        <!-- Language Switcher, Night Mode Toggle & User Profile -->
+        <!-- Language Switcher, Share Button, Night Mode Toggle & User Profile -->
         <div class="flex items-center gap-1.5 sm:gap-2">
           <!-- Language Dropdown -->
           <div class="flex items-center gap-1 bg-white dark:bg-nightCard border border-stone-200/80 dark:border-nightBorder rounded-xl px-2 py-1.5 shadow-sm">
@@ -238,9 +256,19 @@
               <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" />
             </svg>
             <select id="headerLangSelect" onchange="setLanguage(this.value)" aria-label="Language"
-              class="bg-transparent text-xs font-medium text-stone-700 dark:text-stone-200 focus:outline-none cursor-pointer max-w-[82px] sm:max-w-none">
+              class="bg-transparent text-xs font-medium text-stone-700 dark:text-stone-200 focus:outline-none cursor-pointer max-w-[78px] sm:max-w-none">
             </select>
           </div>
+
+          <!-- Share App Button -->
+          <button type="button" onclick="triggerShareApp()" aria-label="Share App"
+            class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white dark:bg-nightCard border border-stone-200/80 dark:border-nightBorder text-emeraldDeep dark:text-goldSoft hover:border-goldSoft/60 transition-all shadow-sm text-xs font-medium">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span data-i18n="shareApp" class="hidden sm:inline">Share App</span>
+          </button>
 
           <!-- User Pill & Sign Out / Sign In -->
           <div id="userControls" class="flex items-center gap-1.5 bg-white dark:bg-nightCard border border-stone-200/80 dark:border-nightBorder rounded-xl ps-1.5 pe-2.5 py-1 shadow-sm">
@@ -453,6 +481,37 @@
               </button>
             </div>
           </form>
+
+          <!-- Post-Check-In Completion Banner with Sadaqah Jariyah Share -->
+          <div id="checkInSuccessCard" class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/60 animate-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="inline-flex items-center gap-2 text-emeraldDeep dark:text-goldSoft font-serif text-xl font-semibold">
+                  <svg class="w-5 h-5 text-emerald-600 dark:text-goldSoft shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span data-i18n="checkInDoneTitle">Daily Muhasabah Recorded</span>
+                </div>
+                <p data-i18n="checkInDoneDesc" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                  May your reflection bring clarity and barakah. Share this free daily habit with someone you care about.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="triggerShareApp()"
+                  class="px-4 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-xs sm:text-sm font-medium shadow-sm transition-all flex items-center gap-2">
+                  <svg class="w-4 h-4 text-goldSoft shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                  </svg>
+                  <span data-i18n="shareSadaqah">Share with a Friend (Sadaqah Jariyah)</span>
+                </button>
+                <button type="button" onclick="switchTab('journal')"
+                  class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 hover:border-goldSoft transition-colors">
+                  <span data-i18n="navJournal">Journal</span> &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -605,6 +664,64 @@
         </button>
         <button id="confirmDeleteBtn" data-i18n="deleteBtn" onclick="confirmDeleteEntry()" class="px-4 py-2 rounded-xl text-sm font-medium bg-red-700 hover:bg-red-800 text-white transition-colors">
           Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Localized Share App Modal -->
+  <div id="shareModal" onclick="if(event.target===this) closeShareModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-nightCard rounded-3xl max-w-md w-full p-6 sm:p-7 border border-stone-200 dark:border-nightBorder shadow-xl animate-fade-in space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span data-i18n="shareModalBadge" class="text-[11px] font-semibold uppercase tracking-widest text-goldMuted dark:text-goldSoft">Sadaqah Jariyah</span>
+          <h3 data-i18n="shareModalTitle" class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100 mt-0.5">
+            Share Muhasabah
+          </h3>
+        </div>
+        <button type="button" onclick="closeShareModal()" aria-label="Close"
+          class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-parchmentDark dark:hover:bg-nightBg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p data-i18n="shareModalDesc" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+        Invite a friend or family member to a free, ad-free 2-minute daily reflection rooted in 10 Quranic values.
+      </p>
+
+      <!-- Message & URL Preview Box -->
+      <div class="bg-parchment dark:bg-nightBg rounded-2xl p-4 border border-stone-200/80 dark:border-nightBorder space-y-2">
+        <p id="sharePreviewText" class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed"></p>
+        <p id="sharePreviewUrl" dir="ltr" class="text-xs font-medium text-emeraldDeep dark:text-goldSoft break-all"></p>
+      </div>
+
+      <!-- One-Click Share Actions -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <a id="shareWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="py-2.5 px-3 rounded-xl bg-[#1F7A4C] hover:bg-[#18633D] text-white text-xs font-medium flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.184-1.359a9.93 9.93 0 004.847 1.258h.004c5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.82 14.234c-.246.691-1.43 1.324-1.977 1.406-.508.078-1.148.109-1.855-.117-.43-.137-.98-.32-1.688-.625-2.973-1.285-4.914-4.281-5.063-4.48-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.043.91 2.191.074.148.121.32.023.516-.098.199-.148.32-.293.492-.148.172-.309.383-.441.516-.148.148-.301.309-.129.605.172.297.766 1.262 1.645 2.047 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.863.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.813 2.016.961.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a id="shareTelegramLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="py-2.5 px-3 rounded-xl bg-[#229ED9] hover:bg-[#1B87BA] text-white text-xs font-medium flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+
+        <button type="button" onclick="copyShareMessage()"
+          class="py-2.5 px-3 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-medium flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+          <svg class="w-4 h-4 text-goldSoft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+          </svg>
+          <span data-i18n="copyLink">Copy Link</span>
         </button>
       </div>
     </div>
@@ -779,6 +896,16 @@
         toastGuest: 'Continuing in local Guest Mode.',
         toastFocusSet: 'Weekly focus set to {value}.',
         toastLessonDone: 'Lesson completed: {value}!',
+        shareApp: 'Share App',
+        shareSadaqah: 'Share with a Friend (Sadaqah Jariyah)',
+        checkInDoneTitle: 'Daily Muhasabah Recorded',
+        checkInDoneDesc: 'May your reflection bring clarity and barakah. Share this free daily habit with someone you care about.',
+        shareModalBadge: 'Sadaqah Jariyah',
+        shareModalTitle: 'Share Muhasabah',
+        shareModalDesc: 'Invite a friend or family member to a free, ad-free 2-minute daily reflection rooted in 10 Quranic values.',
+        shareInviteText: 'Peace be upon you! I have been using Muhasabah — a free, ad-free 2-minute daily self-reflection journal rooted in 10 Quranic values (available in 9 languages). Try it here:',
+        copyLink: 'Copy Link',
+        toastLinkCopied: 'Invitation & link copied to clipboard.',
         alignmentLevels: ['Struggled', 'Trying', 'Steady', 'Mindful', 'Exemplary'],
         contextOptions: ['With Family', 'With Friends', 'Work / School', 'With Strangers', 'In Private', 'Online / Messages']
       },
@@ -903,6 +1030,16 @@
         toastGuest: 'المتابعة في وضع الضيف المحلي.',
         toastFocusSet: 'تم تعيين التركيز الأسبوعي إلى {value}.',
         toastLessonDone: 'اكتمل الدرس: {value}!',
+        shareApp: 'مشاركة التطبيق',
+        shareSadaqah: 'شارك صديقاً (صدقة جارية)',
+        checkInDoneTitle: 'تم تسجيل محاسبتك اليومية',
+        checkInDoneDesc: 'نسأل الله أن يبارك في تأملك وخطواتك. شارك هذه العادة اليومية المجانية مع من تحب.',
+        shareModalBadge: 'صدقة جارية',
+        shareModalTitle: 'مشاركة تطبيق محاسبة',
+        shareModalDesc: 'ادعُ صديقاً أو فرداً من العائلة لتجربة محاسبة يومية هادئة ومجانية بدون إعلانات حول القيم القرآنية العشر.',
+        shareInviteText: 'السلام عليكم! أستخدم تطبيق «محاسبة» — دفتر تأمل أخلاقي يومي مجاني وبدون إعلانات لمدة دقيقتين مستلهم من القيم القرآنية العشر (متوفر بـ ٩ لغات). جرّبه من هنا:',
+        copyLink: 'نسخ الرابط',
+        toastLinkCopied: 'تم نسخ رسالة الدعوة والرابط.',
         alignmentLevels: ['صعوبة', 'محاولة', 'ثبات', 'وعي', 'إتقان'],
         contextOptions: ['مع العائلة', 'مع الأصدقاء', 'العمل / الدراسة', 'مع الغرباء', 'في الخلوة', 'عبر الإنترنت / الرسائل']
       },
@@ -1027,6 +1164,16 @@
         toastGuest: 'Continuando en modo invitado local.',
         toastFocusSet: 'Enfoque semanal fijado en {value}.',
         toastLessonDone: 'Lección completada: ¡{value}!',
+        shareApp: 'Compartir',
+        shareSadaqah: 'Compartir con un amigo (Sadaqah Jariyah)',
+        checkInDoneTitle: 'Muhasabah diaria guardada',
+        checkInDoneDesc: 'Que tu reflexión traiga claridad y bendición. Comparte este hábito gratuito con alguien querido.',
+        shareModalBadge: 'Sadaqah Jariyah',
+        shareModalTitle: 'Compartir Muhasabah',
+        shareModalDesc: 'Invita a un amigo o familiar a una reflexión diaria gratuita de 2 minutos basada en 10 valores coránicos.',
+        shareInviteText: '¡La paz sea contigo! Uso Muhasabah, un diario gratuito y sin anuncios de reflexión diaria de 2 minutos basado en 10 valores del Corán (en 9 idiomas). Pruébalo aquí:',
+        copyLink: 'Copiar enlace',
+        toastLinkCopied: 'Invitación y enlace copiados.',
         alignmentLevels: ['Difícil', 'Intentando', 'Constante', 'Consciente', 'Ejemplar'],
         contextOptions: ['Con familia', 'Con amigos', 'Trabajo / Estudio', 'Con desconocidos', 'En privado', 'En línea / Mensajes']
       },
@@ -1151,6 +1298,16 @@
         toastGuest: 'Mode invité local activé.',
         toastFocusSet: 'Focus hebdomadaire défini sur {value}.',
         toastLessonDone: 'Leçon terminée : {value} !',
+        shareApp: 'Partager',
+        shareSadaqah: 'Partager à un proche (Sadaqah Jariyah)',
+        checkInDoneTitle: 'Muhasabah quotidienne enregistrée',
+        checkInDoneDesc: 'Que cette réflexion vous apporte clarté et bénédiction. Partagez cette habitude gratuite avec un proche.',
+        shareModalBadge: 'Sadaqah Jariyah',
+        shareModalTitle: 'Partager Muhasabah',
+        shareModalDesc: 'Invitez un ami ou un proche à une réflexion quotidienne gratuite de 2 minutes ancrée dans 10 valeurs coraniques.',
+        shareInviteText: 'Que la paix soit sur vous ! J’utilise Muhasabah, un journal quotidien gratuit et sans publicité de 2 minutes ancré dans 10 valeurs du Coran (disponible en 9 langues). Essayez-le ici :',
+        copyLink: 'Copier le lien',
+        toastLinkCopied: 'Invitation et lien copiés.',
         alignmentLevels: ['Difficile', 'En effort', 'Stable', 'Attentif', 'Exemplaire'],
         contextOptions: ['En famille', 'Entre amis', 'Travail / Études', 'Avec des inconnus', 'En privé', 'En ligne / Messages']
       },
@@ -1275,6 +1432,16 @@
         toastGuest: 'Lokaler Gastmodus aktiv.',
         toastFocusSet: 'Wochenfokus auf {value} gesetzt.',
         toastLessonDone: 'Lektion abgeschlossen: {value}!',
+        shareApp: 'Teilen',
+        shareSadaqah: 'Mit Freunden teilen (Sadaqah Jariyah)',
+        checkInDoneTitle: 'Tägliche Muhasabah gespeichert',
+        checkInDoneDesc: 'Möge deine Reflexion Klarheit und Segen bringen. Teile diese kostenlose Gewohnheit mit jemandem, der dir am Herzen liegt.',
+        shareModalBadge: 'Sadaqah Jariyah',
+        shareModalTitle: 'Muhasabah teilen',
+        shareModalDesc: 'Lade Freunde oder Familie zu einer kostenlosen, werbefreien 2-minütigen Tagesreflexion über 10 koranische Tugenden ein.',
+        shareInviteText: 'Friede sei mit dir! Ich nutze Muhasabah – ein kostenloses, werbefreies 2-Minuten-Tagebuch zur Selbstreflexion auf Basis von 10 koranischen Tugenden (in 9 Sprachen). Hier ausprobieren:',
+        copyLink: 'Link kopieren',
+        toastLinkCopied: 'Einladung & Link kopiert.',
         alignmentLevels: ['Schwer', 'Bemüht', 'Stabil', 'Achtsam', 'Vorbildlich'],
         contextOptions: ['Mit Familie', 'Mit Freunden', 'Arbeit / Schule', 'Mit Fremden', 'Im Privaten', 'Online / Nachrichten']
       },
@@ -1399,6 +1566,16 @@
         toastGuest: 'Локальный гостевой режим.',
         toastFocusSet: 'Фокус недели: {value}.',
         toastLessonDone: 'Урок завершён: {value}!',
+        shareApp: 'Поделиться',
+        shareSadaqah: 'Поделиться с другом (Садака Джария)',
+        checkInDoneTitle: 'Ежедневная мухасаба записана',
+        checkInDoneDesc: 'Пусть это размышление принесёт ясность и благо. Поделитесь этой бесплатной привычкой с близкими.',
+        shareModalBadge: 'Садака Джария',
+        shareModalTitle: 'Поделиться приложением',
+        shareModalDesc: 'Пригласите друга или близкого к бесплатному 2-минутному ежедневному самоанализу на основе 10 ценностей Корана.',
+        shareInviteText: 'Мир вам! Я пользуюсь Muhasabah — бесплатным дневником для 2-минутного ежедневного самоанализа без рекламы, основанным на 10 нравственных ценностях Корана (на 9 языках). Попробуйте здесь:',
+        copyLink: 'Копировать ссылку',
+        toastLinkCopied: 'Приглашение и ссылка скопированы.',
         alignmentLevels: ['Трудно', 'Стараюсь', 'Ровно', 'Осознанно', 'Образцово'],
         contextOptions: ['С семьёй', 'С друзьями', 'Работа / Учёба', 'С незнакомцами', 'Наедине', 'Онлайн / Переписка']
       },
@@ -1523,6 +1700,16 @@
         toastGuest: 'ادامه در حالت مهمان محلی.',
         toastFocusSet: 'محور هفته روی {value} تنظیم شد.',
         toastLessonDone: 'درس تکمیل شد: {value}!',
+        shareApp: 'اشتراک‌گذاری',
+        shareSadaqah: 'ارسال برای یک دوست (صدقه جاریه)',
+        checkInDoneTitle: 'محاسبه روزانه شما ثبت شد',
+        checkInDoneDesc: 'امید که این تأمل روشنی و برکت بیاورد. این عادت رایگان روزانه را با عزیزان خود به اشتراک بگذارید.',
+        shareModalBadge: 'صدقه جاریه',
+        shareModalTitle: 'اشتراک‌گذاری محاسبه',
+        shareModalDesc: 'یک دوست یا عضو خانواده را به تأمل روزانه ۲ دقیقه‌ای و رایگان بر پایه ۱۰ ارزش قرآنی دعوت کنید.',
+        shareInviteText: 'سلام! من از «محاسبه» استفاده می‌کنم — یک دفترچه تأمل اخلاقی روزانه ۲ دقیقه‌ای، رایگان و بدون تبلیغات بر پایه ۱۰ ارزش قرآنی (به ۹ زبان). از اینجا امتحان کنید:',
+        copyLink: 'کپی لینک',
+        toastLinkCopied: 'پیام دعوت و لینک کپی شد.',
         alignmentLevels: ['دشوار', 'در تلاش', 'پایدار', 'آگاهانه', 'الگو'],
         contextOptions: ['با خانواده', 'با دوستان', 'محل کار / تحصیل', 'با غریبه‌ها', 'در خلوت', 'فضای مجازی / پیام‌ها']
       },
@@ -1647,6 +1834,16 @@
         toastGuest: 'ローカルのゲストモードで続行します。',
         toastFocusSet: '今週の重点徳目を「{value}」に設定しました。',
         toastLessonDone: 'レッスン完了：{value}！',
+        shareApp: '共有する',
+        shareSadaqah: '友人に共有する（サダカ・ジャーリヤ）',
+        checkInDoneTitle: '今日のムハーサバを記録しました',
+        checkInDoneDesc: 'この省察が心の明晰さと祝福をもたらしますように。この無料の習慣を大切な人にも共有しましょう。',
+        shareModalBadge: 'サダカ・ジャーリヤ',
+        shareModalTitle: 'Muhasabahを共有',
+        shareModalDesc: 'クルアーンの10の徳目に基づく、無料・広告なしの2分間デイリー省察ジャーナルを友人や家族に紹介しましょう。',
+        shareInviteText: 'こんにちは！クルアーンの10の道徳的価値に基づいた、無料・広告なしの2分間デイリー省察ジャーナル「Muhasabah」（9言語対応）を使っています。こちらから試せます：',
+        copyLink: 'リンクをコピー',
+        toastLinkCopied: '招待メッセージとリンクをコピーしました。',
         alignmentLevels: ['課題あり', '努力中', '安定', '意識的', '模範的'],
         contextOptions: ['家族と', '友人と', '仕事・学校', '見知らぬ人と', '一人の時間', 'ネット・メッセージ']
       },
@@ -1771,6 +1968,16 @@
         toastGuest: '正在使用本地访客模式。',
         toastFocusSet: '本周重点已设为：{value}。',
         toastLessonDone: '已完成课程：{value}！',
+        shareApp: '分享应用',
+        shareSadaqah: '分享给朋友（川流不息的善功）',
+        checkInDoneTitle: '今日穆哈萨巴已记录',
+        checkInDoneDesc: '愿你的每日自省带来清明与吉庆。将这份免费的修身习惯分享给你关心的人。',
+        shareModalBadge: '川流不息的善功',
+        shareModalTitle: '分享 Muhasabah',
+        shareModalDesc: '邀请亲友一起体验免费、无广告的每日2分钟自我反省日记，扎根于《古兰经》十大美德。',
+        shareInviteText: '愿你平安！我最近在使用 Muhasabah —— 一款免费、无广告的每日2分钟自我反省日记，扎根于《古兰经》十大道德价值（支持9种语言）。欢迎体验：',
+        copyLink: '复制链接',
+        toastLinkCopied: '邀请语与链接已复制到剪贴板。',
         alignmentLevels: ['较难', '努力中', '平稳', '用心', '典范'],
         contextOptions: ['与家人相处', '与朋友相处', '工作 / 学习', '与陌生人', '独处时', '网络 / 消息']
       }
@@ -4308,6 +4515,7 @@
             const entriesCol = collection(db, 'users', currentUser.uid, 'reflections');
             await addDoc(entriesCol, entryPayload);
             showToast(t('toastSaved'));
+            showCheckInSuccessBanner();
           }
           resetForm();
         } catch (err) {
@@ -4325,6 +4533,7 @@
           };
           reflections.unshift(newEntry);
           showToast(t('toastSaved'));
+          showCheckInSuccessBanner();
         }
         reflections.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
         saveLocalUserData();
@@ -4332,6 +4541,13 @@
         renderAll();
       }
     };
+
+    function showCheckInSuccessBanner() {
+      const card = document.getElementById('checkInSuccessCard');
+      if (card) {
+        card.classList.remove('hidden');
+      }
+    }
 
     window.startEditEntry = function(id) {
       const entry = reflections.find(r => r.id === id);
@@ -4597,12 +4813,25 @@
             </div>
 
             ${selectedQuizIdx !== undefined ? `
-              <div class="p-4 rounded-xl text-sm leading-relaxed animate-fade-in ${
+              <div class="p-4 rounded-xl text-sm leading-relaxed animate-fade-in space-y-3 ${
                 selectedQuizIdx === val.bestIdx
                   ? 'bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-900 text-emerald-900 dark:text-emerald-200'
                   : 'bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200'
               }">
-                ${escapeHtml(val.quiz.fb[selectedQuizIdx])}
+                <p>${escapeHtml(val.quiz.fb[selectedQuizIdx])}</p>
+                ${selectedQuizIdx === val.bestIdx ? `
+                  <div class="pt-2 border-t border-emerald-200/70 dark:border-emerald-800/60 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-medium opacity-85">${escapeHtml(t('lessonCompleted'))}</span>
+                    <button type="button" onclick="triggerShareApp()"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-medium shadow-sm transition-colors">
+                      <svg class="w-3.5 h-3.5 text-goldSoft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                      </svg>
+                      <span>${escapeHtml(t('shareSadaqah'))}</span>
+                    </button>
+                  </div>
+                ` : ''}
               </div>
             ` : ''}
           </div>
@@ -4959,6 +5188,98 @@
 
     // =========================================================================
     // 11. INITIALIZATION
+    // =========================================================================
+    // 11. SHARE APP & SOCIAL SHARE MODAL
+    // =========================================================================
+    const DEFAULT_LIVE_URL = 'https://abdullahfarsi.github.io/muhasabah/';
+
+    function getShareAppUrl() {
+      try {
+        const href = window.location.href || '';
+        const host = window.location.hostname || '';
+        if (
+          href.startsWith('http') &&
+          !host.includes('localhost') &&
+          !host.includes('127.0.0.1') &&
+          !href.startsWith('blob:')
+        ) {
+          return href.split('#')[0];
+        }
+      } catch (e) {
+        // Fallback to canonical GitHub Pages URL
+      }
+      return DEFAULT_LIVE_URL;
+    }
+
+    function openShareModal() {
+      const modal = document.getElementById('shareModal');
+      if (!modal) return;
+
+      const shareUrl = getShareAppUrl();
+      const inviteText = t('shareInviteText');
+      const fullMessage = `${inviteText} ${shareUrl}`;
+
+      const previewTextEl = document.getElementById('sharePreviewText');
+      const previewUrlEl = document.getElementById('sharePreviewUrl');
+      const waLink = document.getElementById('shareWhatsAppLink');
+      const tgLink = document.getElementById('shareTelegramLink');
+
+      if (previewTextEl) previewTextEl.textContent = inviteText;
+      if (previewUrlEl) previewUrlEl.textContent = shareUrl;
+      if (waLink) waLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullMessage)}`;
+      if (tgLink) tgLink.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(inviteText)}`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    window.closeShareModal = function() {
+      const modal = document.getElementById('shareModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.copyShareMessage = function() {
+      const shareUrl = getShareAppUrl();
+      const fullMessage = `${t('shareInviteText')} ${shareUrl}`;
+      const textarea = document.createElement('textarea');
+      textarea.value = fullMessage;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(t('toastLinkCopied'));
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(textarea);
+    };
+
+    window.triggerShareApp = async function() {
+      const shareUrl = getShareAppUrl();
+      const shareTitle = 'Muhasabah — Daily Moral Reflection';
+      const shareText = t('shareInviteText');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      openShareModal();
+    };
+
+    // =========================================================================
+    // 12. INITIALIZATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('entryDate').value = getTodayISO();
