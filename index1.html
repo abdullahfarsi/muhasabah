@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhasabah — Daily Moral Reflection</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (Serif) & Inter (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#FBF9F5',
+            parchmentDark: '#F3EFE6',
+            emeraldDeep: '#1B4332',
+            emeraldMid: '#2D6A4F',
+            goldMuted: '#B8860B',
+            goldSoft: '#C5A059',
+            nightBg: '#101714',
+            nightCard: '#17211D',
+            nightBorder: '#26352E',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle Islamic geometric border pattern (minimal & clean) */
+    .geometric-accent {
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A059' stroke-opacity='0.22' stroke-width='0.8'%3E%3Cpath d='M20 4L24.5 15.5L36 20L24.5 24.5L20 36L15.5 24.5L4 20L15.5 15.5Z'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 40px 40px;
+    }
+
+    .dark .geometric-accent {
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A059' stroke-opacity='0.18' stroke-width='0.8'%3E%3Cpath d='M20 4L24.5 15.5L36 20L24.5 24.5L20 36L15.5 24.5L4 20L15.5 15.5Z'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Smooth fade-in for views */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(197, 160, 89, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(197, 160, 89, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-parchment text-stone-800 dark:bg-nightBg dark:text-stone-100 font-sans antialiased min-h-screen transition-colors duration-300 selection:bg-goldSoft/25">
+
+  <!-- Subtle top geometric border strip -->
+  <div class="h-3 w-full geometric-accent opacity-80"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-parchment/90 dark:bg-nightBg/90 backdrop-blur-md border-b border-stone-200/80 dark:border-nightBorder transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('reflect')">
+        <!-- Minimal 8-point Islamic star emblem -->
+        <div class="w-9 h-9 rounded-xl bg-emeraldDeep dark:bg-emeraldDeep/90 text-goldSoft flex items-center justify-center shadow-sm border border-goldSoft/30 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-emeraldDeep dark:text-stone-100 leading-none">
+            Muhasabah
+          </h1>
+          <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 tracking-wider uppercase mt-0.5">
+            Daily Moral Reflection
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-parchmentDark/80 dark:bg-nightCard p-1 rounded-xl border border-stone-200/70 dark:border-nightBorder">
+        <button data-tab="reflect" onclick="switchTab('reflect')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+          Reflect
+        </button>
+        <button data-tab="values" onclick="switchTab('values')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+          The 10 Values
+        </button>
+        <button data-tab="journal" onclick="switchTab('journal')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+          Journal
+        </button>
+        <button data-tab="insights" onclick="switchTab('insights')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+          Insights
+        </button>
+      </nav>
+
+      <!-- Night Mode Toggle & Sync Status -->
+      <div class="flex items-center gap-2.5">
+        <span id="syncIndicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-stone-400 dark:text-stone-500" title="Cloud Sync Status">
+          <span class="w-2 h-2 rounded-full bg-emerald-600/70"></span>
+          <span id="syncText">Connecting...</span>
+        </span>
+        <button id="nightModeToggle" onclick="toggleNightMode()" aria-label="Toggle Night Mode"
+          class="p-2.5 rounded-xl bg-white dark:bg-nightCard border border-stone-200/80 dark:border-nightBorder text-stone-600 dark:text-goldSoft hover:border-goldSoft/60 transition-all shadow-sm">
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Tabs -->
+    <div class="md:hidden border-t border-stone-200/60 dark:border-nightBorder px-3 py-2 flex items-center justify-between gap-1 bg-parchment/95 dark:bg-nightBg/95">
+      <button data-tab="reflect" onclick="switchTab('reflect')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
+        Reflect
+      </button>
+      <button data-tab="values" onclick="switchTab('values')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
+        10 Values
+      </button>
+      <button data-tab="journal" onclick="switchTab('journal')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
+        Journal
+      </button>
+      <button data-tab="insights" onclick="switchTab('insights')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
+        Insights
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 pb-20">
+
+    <!-- ==================== VIEW 1: REFLECT ==================== -->
+    <section id="view-reflect" class="view-section animate-fade-in space-y-8">
+      <!-- Top Row: Weekly Focus Card + 2-Minute Quiet Timer -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Pinned Weekly Focus Value -->
+        <div class="lg:col-span-2 bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-7 border border-stone-200/80 dark:border-nightBorder shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-emeraldDeep dark:bg-goldSoft/80"></div>
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-goldMuted dark:text-goldSoft">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                Weekly Focus Value
+              </span>
+              <h2 id="focusTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-emeraldDeep dark:text-stone-100 mt-1">
+                Justice <span class="italic font-normal text-goldMuted dark:text-goldSoft text-xl sm:text-2xl ml-1">— Adl</span>
+              </h2>
+            </div>
+            <button onclick="switchTab('values')" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-stone-200 dark:border-nightBorder text-stone-600 dark:text-stone-300 hover:border-goldSoft hover:text-emeraldDeep dark:hover:text-goldSoft transition-colors">
+              Change Focus
+            </button>
+          </div>
+          <p id="focusVerse" class="text-xs font-medium text-stone-400 dark:text-stone-400 mb-2">Quran 4:135</p>
+          <p id="focusDesc" class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4"></p>
+          <div class="bg-parchment dark:bg-nightBg/70 rounded-xl p-4 border border-stone-200/60 dark:border-nightBorder">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft mb-1">Daily Practice</p>
+            <p id="focusPractice" class="text-sm text-stone-700 dark:text-stone-200 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- 2-Minute Quiet Reflection Timer -->
+        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-400">Quiet Muhasabah</span>
+              <span id="timerStatusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-parchmentDark dark:bg-nightBg text-stone-500 dark:text-stone-400">2 min pause</span>
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+              Take two quiet minutes to breathe and review your day before writing.
+            </p>
+          </div>
+
+          <!-- Timer Display -->
+          <div class="my-5 flex flex-col items-center justify-center">
+            <div id="timerDisplay" class="font-serif text-5xl font-semibold tracking-wider text-emeraldDeep dark:text-stone-100 tabular-nums">
+              02:00
+            </div>
+            <!-- Subtle progress bar -->
+            <div class="w-full h-1.5 bg-parchmentDark dark:bg-nightBg rounded-full overflow-hidden mt-4">
+              <div id="timerProgress" class="h-full bg-goldSoft transition-all duration-500 rounded-full" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Timer Controls -->
+          <div class="flex items-center justify-center gap-2">
+            <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium transition-colors shadow-sm">
+              Start
+            </button>
+            <button onclick="resetTimer()" class="py-2.5 px-4 rounded-xl bg-parchmentDark dark:bg-nightBg hover:bg-stone-200/70 dark:hover:bg-nightBorder text-stone-700 dark:text-stone-300 text-sm font-medium transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reflection Form Card -->
+      <div class="bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-8 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-stone-200/70 dark:border-nightBorder">
+          <div>
+            <h3 id="formHeading" class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100">
+              Record Today's Reflection
+            </h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+              All prompts are optional—write as little or as much as feels honest.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden text-xs font-medium px-3 py-2 rounded-lg text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 transition-colors">
+              Cancel Edit
+            </button>
+            <input type="date" id="entryDate"
+              class="text-sm px-3.5 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-stone-200 dark:border-nightBorder text-stone-700 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft" />
+          </div>
+        </div>
+
+        <form id="reflectionForm" onsubmit="handleSaveReflection(event)" class="space-y-6">
+          <!-- Value Selector (Multi-select pills with primary indicator) -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2.5">
+              Moral Value(s) Reflected On
+            </label>
+            <div id="valueSelectorGrid" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Guided Prompts -->
+          <div class="space-y-5">
+            <div>
+              <label for="promptLivedUp" class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-1.5">
+                Where did I live up to this value today?
+              </label>
+              <textarea id="promptLivedUp" rows="3" placeholder="A moment of patience, honesty, or quiet kindness..."
+                class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all resize-y"></textarea>
+            </div>
+
+            <div>
+              <label for="promptSlipped" class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-1.5">
+                Where did I slip or feel tested?
+              </label>
+              <textarea id="promptSlipped" rows="3" placeholder="Reflect gently without harshness—awareness is the first step..."
+                class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all resize-y"></textarea>
+            </div>
+
+            <div>
+              <label for="promptIntention" class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-1.5">
+                One small intention for tomorrow
+              </label>
+              <input type="text" id="promptIntention" placeholder="A simple, concrete step to carry into tomorrow..."
+                class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all" />
+            </div>
+
+            <div>
+              <label for="promptNotes" class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-1.5">
+                Additional Notes &amp; Gratitude
+              </label>
+              <textarea id="promptNotes" rows="3" placeholder="Freeform thoughts, du'a, or blessings you're grateful for today..."
+                class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all resize-y"></textarea>
+            </div>
+          </div>
+
+          <!-- Submit Bar -->
+          <div class="pt-2 flex items-center justify-end gap-3">
+            <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 transition-colors">
+              Clear
+            </button>
+            <button type="submit" id="saveReflectionBtn"
+              class="px-7 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium shadow-sm transition-all flex items-center gap-2">
+              <svg class="w-4 h-4 text-goldSoft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span id="saveBtnText">Save Reflection</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: THE 10 VALUES ==================== -->
+    <section id="view-values" class="view-section hidden animate-fade-in space-y-6">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emeraldDeep dark:text-stone-100">
+          The 10 Quranic Moral Values
+        </h2>
+        <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed">
+          Choose one virtue each week as your anchor, or select any value below to begin a quiet reflection.
+        </p>
+      </div>
+
+      <div id="valuesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: JOURNAL ==================== -->
+    <section id="view-journal" class="view-section hidden animate-fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-emeraldDeep dark:text-stone-100">
+            Reflection Journal
+          </h2>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
+            Revisit your past reflections, intentions, and moments of growth.
+          </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-56">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input type="text" id="journalSearch" oninput="renderJournal()" placeholder="Search entries..."
+              class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder text-sm text-stone-700 dark:text-stone-200 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-goldSoft/40" />
+          </div>
+          <select id="journalFilter" onchange="renderJournal()"
+            class="px-3.5 py-2 rounded-xl bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder text-sm text-stone-700 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-goldSoft/40">
+            <option value="all">All 10 Values</option>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Entries List -->
+      <div id="journalList" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: INSIGHTS ==================== -->
+    <section id="view-insights" class="view-section hidden animate-fade-in space-y-8">
+      <div>
+        <h2 class="font-serif text-3xl font-semibold text-emeraldDeep dark:text-stone-100">
+          Gentle Insights
+        </h2>
+        <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
+          A quiet overview of your consistency and balance across the 10 virtues.
+        </p>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Total Reflections</p>
+          <p id="statTotal" class="font-serif text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-2">0</p>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Recorded moments of muhasabah</p>
+        </div>
+
+        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Current Streak</p>
+          <p id="statStreak" class="font-serif text-4xl font-semibold text-goldMuted dark:text-goldSoft mt-2">0 <span class="text-lg font-sans font-normal text-stone-400">days</span></p>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Consecutive days of reflection</p>
+        </div>
+
+        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Virtues Explored</p>
+          <p id="statExplored" class="font-serif text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-2">0 <span class="text-lg font-sans font-normal text-stone-400">/ 10</span></p>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Across the Quranic framework</p>
+        </div>
+      </div>
+
+      <!-- Balance Across the 10 Values -->
+      <div class="bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-8 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100">Balance Across the 10 Values</h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">See which virtues you've nurtured and which ones invite your attention next.</p>
+          </div>
+        </div>
+        <div id="insightsBreakdown" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-nightCard rounded-2xl max-w-sm w-full p-6 border border-stone-200 dark:border-nightBorder shadow-xl animate-fade-in">
+      <h3 class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100">Delete Reflection?</h3>
+      <p class="text-sm text-stone-600 dark:text-stone-300 mt-2 leading-relaxed">
+        This reflection entry will be permanently removed from your journal.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-nightBg transition-colors">
+          Cancel
+        </button>
+        <button id="confirmDeleteBtn" onclick="confirmDeleteEntry()" class="px-4 py-2 rounded-xl text-sm font-medium bg-red-700 hover:bg-red-800 text-white transition-colors">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gentle Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-emeraldDeep dark:bg-stone-100 text-white dark:text-emeraldDeep px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 border border-goldSoft/40">
+      <svg class="w-4 h-4 text-goldSoft dark:text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMessage">Reflection saved.</span>
+    </div>
+  </div>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CORE DATA — THE 10 QURANIC MORAL VALUES
+    // =========================================================================
+    const MORAL_VALUES = [
+      {
+        id: 'adl',
+        name: 'Justice',
+        transliteration: 'Adl',
+        verse: 'Quran 4:135',
+        description: 'Standing firmly for fairness even when it works against your own interests or those of your family.',
+        dailyPractice: 'Give full credit to others, avoid biased loyalty, and deal fairly with everyone you encounter.'
+      },
+      {
+        id: 'rahmah',
+        name: 'Mercy & Compassion',
+        transliteration: 'Rahmah',
+        verse: 'Opening of nearly every chapter',
+        description: 'Treating all people and living creatures with gentleness, warmth, and empathy.',
+        dailyPractice: 'Assume others are having a hard day and respond gently instead of snapping.'
+      },
+      {
+        id: 'sidq',
+        name: 'Truthfulness',
+        transliteration: 'Sidq',
+        verse: 'Quran 9:119',
+        description: 'Aligning outer words with inner reality, honesty, and sincere intention.',
+        dailyPractice: 'Cut out convenient white lies and resist exaggerating stories to impress others.'
+      },
+      {
+        id: 'amanah',
+        name: 'Trustworthiness',
+        transliteration: 'Amanah',
+        verse: 'Quran 4:58',
+        description: 'Fulfilling trusts, guarding secrets, and honoring commitments with integrity.',
+        dailyPractice: 'Keep confidences, return borrowed items in good condition, and treat small promises seriously.'
+      },
+      {
+        id: 'sabr',
+        name: 'Patience & Perseverance',
+        transliteration: 'Sabr',
+        verse: 'Quran 2:153',
+        description: 'Staying steady during hardship, resisting impulsive reactions, and persisting in good habits.',
+        dailyPractice: 'Pause before replying to frustrating messages so you respond with composure.'
+      },
+      {
+        id: 'shukr',
+        name: 'Gratitude',
+        transliteration: 'Shukr',
+        verse: 'Quran 14:7',
+        description: 'Recognizing blessings inwardly and using what you have been given responsibly.',
+        dailyPractice: 'Name three specific things that went well today and thank people for routine efforts.'
+      },
+      {
+        id: 'infaq',
+        name: 'Generosity',
+        transliteration: 'Infaq & Sadaqah',
+        verse: 'Quran 2:274',
+        description: 'Sharing wealth, time, and attention quietly without expecting praise or recognition.',
+        dailyPractice: 'Offer practical help, charity, or undivided attention without mentioning it afterward.'
+      },
+      {
+        id: 'tawadu',
+        name: 'Humility',
+        transliteration: 'Tawadu',
+        verse: 'Quran 25:63',
+        description: 'Walking gently upon the earth and responding with peace even when provoked.',
+        dailyPractice: 'Treat everyone with equal warmth and admit mistakes without excuses.'
+      },
+      {
+        id: 'afw',
+        name: 'Forgiveness & Restraining Anger',
+        transliteration: 'Afw',
+        verse: 'Quran 3:134',
+        description: 'Controlling your temper and pardoning others even when you have the right to retaliate.',
+        dailyPractice: 'Let go of one minor grudge and address wrongs to resolve, not to punish.'
+      },
+      {
+        id: 'ihsan',
+        name: 'Excellence & Kindness',
+        transliteration: 'Ihsan',
+        verse: 'Quran 16:90',
+        description: 'Going beyond bare obligations to act with care, beauty, and sincerity.',
+        dailyPractice: 'Do one unasked-for act of care each day, even when no one will notice.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'muhasabah-default';
+    let isFirebaseReady = false;
+
+    let reflections = []; // Array of reflection objects
+    let weeklyFocusId = 'adl';
+    let nightMode = false;
+    let selectedValueIds = ['adl']; // Selected values in the Reflect form
+    let editingEntryId = null;
+    let pendingDeleteId = null;
+    let expandedEntryIds = new Set();
+
+    // 2-Minute Timer State
+    const TIMER_TOTAL_SECONDS = 120;
+    let timerRemaining = TIMER_TOTAL_SECONDS;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    // =========================================================================
+    // 3. FIREBASE INITIALIZATION & AUTHENTICATION (STRICT RULES)
+    // =========================================================================
+    async function initFirebase() {
+      const syncText = document.getElementById('syncText');
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          throw new Error('Firebase config not provided in this environment.');
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST and await before any Firestore queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        if (!currentUser) throw new Error('Authentication failed.');
+
+        isFirebaseReady = true;
+        if (syncText) syncText.textContent = 'Synced';
+        subscribeToUserData();
+      } catch (err) {
+        console.warn('Running in local session mode:', err.message);
+        isFirebaseReady = false;
+        if (syncText) syncText.textContent = 'Session Mode';
+      }
+    }
+
+    function subscribeToUserData() {
+      if (!currentUser || !db) return;
+      const userId = currentUser.uid;
+
+      // RULE 1: Strict private user paths
+      const prefsRef = doc(db, 'artifacts', appId, 'users', userId, 'preferences', 'settings');
+      const reflectionsCol = collection(db, 'artifacts', appId, 'users', userId, 'reflections');
+
+      // Listen to preferences
+      onSnapshot(
+        prefsRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.weeklyFocusId && MORAL_VALUES.some(v => v.id === data.weeklyFocusId)) {
+              weeklyFocusId = data.weeklyFocusId;
+              if (!editingEntryId && selectedValueIds.length <= 1) {
+                selectedValueIds = [weeklyFocusId];
+              }
+            }
+            if (typeof data.nightMode === 'boolean') {
+              applyNightMode(data.nightMode);
+            }
+            renderAll();
+          }
+        },
+        (error) => {
+          console.error('Preferences listener error:', error);
+        }
+      );
+
+      // RULE 2: Simple collection query, sort in JS memory
+      onSnapshot(
+        reflectionsCol,
+        (snapshot) => {
+          const loaded = [];
+          snapshot.forEach((docSnap) => {
+            loaded.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          // Sort newest date first, then newest createdAt
+          loaded.sort((a, b) => {
+            if (b.date !== a.date) return (b.date || '').localeCompare(a.date || '');
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+          reflections = loaded;
+          renderAll();
+        },
+        (error) => {
+          console.error('Reflections listener error:', error);
+        }
+      );
+    }
+
+    async function savePreferences() {
+      if (!isFirebaseReady || !currentUser || !db) return;
+      try {
+        const prefsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'preferences', 'settings');
+        await setDoc(prefsRef, {
+          weeklyFocusId,
+          nightMode,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.error('Error saving preferences:', err);
+      }
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS & NAVIGATION
+    // =========================================================================
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    window.switchTab = function(tabName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.classList.add('bg-emeraldDeep', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-stone-600', 'dark:text-stone-300', 'hover:text-emeraldDeep');
+        } else {
+          btn.classList.remove('bg-emeraldDeep', 'text-white', 'shadow-xs');
+          btn.classList.add('text-stone-600', 'dark:text-stone-300', 'hover:text-emeraldDeep');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function applyNightMode(isDark) {
+      nightMode = isDark;
+      const html = document.documentElement;
+      const moon = document.getElementById('moonIcon');
+      const sun = document.getElementById('sunIcon');
+
+      if (nightMode) {
+        html.classList.add('dark');
+        moon.classList.add('hidden');
+        sun.classList.remove('hidden');
+      } else {
+        html.classList.remove('dark');
+        moon.classList.remove('hidden');
+        sun.classList.add('hidden');
+      }
+    }
+
+    window.toggleNightMode = function() {
+      applyNightMode(!nightMode);
+      savePreferences();
+    };
+
+    // =========================================================================
+    // 5. 2-MINUTE QUIET REFLECTION TIMER
+    // =========================================================================
+    function updateTimerUI() {
+      const mins = Math.floor(timerRemaining / 60);
+      const secs = timerRemaining % 60;
+      document.getElementById('timerDisplay').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const pct = (timerRemaining / TIMER_TOTAL_SECONDS) * 100;
+      document.getElementById('timerProgress').style.width = `${pct}%`;
+
+      const toggleBtn = document.getElementById('timerToggleBtn');
+      const badge = document.getElementById('timerStatusBadge');
+
+      if (timerRemaining === 0) {
+        toggleBtn.textContent = 'Start Again';
+        badge.textContent = 'Complete';
+      } else if (timerRunning) {
+        toggleBtn.textContent = 'Pause';
+        badge.textContent = 'Reflecting...';
+      } else {
+        toggleBtn.textContent = timerRemaining < TIMER_TOTAL_SECONDS ? 'Resume' : 'Start';
+        badge.textContent = '2 min pause';
+      }
+    }
+
+    window.toggleTimer = function() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        if (timerRemaining === 0) timerRemaining = TIMER_TOTAL_SECONDS;
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            updateTimerUI();
+            showToast('Two minutes of quiet reflection complete.');
+          }
+        }, 1000);
+      }
+      updateTimerUI();
+    };
+
+    window.resetTimer = function() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerRemaining = TIMER_TOTAL_SECONDS;
+      updateTimerUI();
+    };
+
+    // =========================================================================
+    // 6. REFLECTION FORM & CRUD OPERATIONS
+    // =========================================================================
+    function renderValueSelector() {
+      const container = document.getElementById('valueSelectorGrid');
+      container.innerHTML = MORAL_VALUES.map(v => {
+        const isSelected = selectedValueIds.includes(v.id);
+        return `
+          <button type="button" onclick="toggleSelectedValue('${v.id}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition-all flex items-center gap-1.5 ${
+              isSelected
+                ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-xs'
+                : 'bg-parchment dark:bg-nightBg text-stone-600 dark:text-stone-300 border-stone-200 dark:border-nightBorder hover:border-goldSoft'
+            }">
+            <span>${v.name}</span>
+            <span class="font-serif italic text-xs ${isSelected ? 'text-goldSoft' : 'text-stone-400'}">${v.transliteration}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.toggleSelectedValue = function(id) {
+      if (selectedValueIds.includes(id)) {
+        if (selectedValueIds.length > 1) {
+          selectedValueIds = selectedValueIds.filter(v => v !== id);
+        }
+      } else {
+        selectedValueIds.push(id);
+      }
+      renderValueSelector();
+    };
+
+    window.handleSaveReflection = async function(e) {
+      e.preventDefault();
+      const date = document.getElementById('entryDate').value || getTodayISO();
+      const livedUp = document.getElementById('promptLivedUp').value.trim();
+      const slipped = document.getElementById('promptSlipped').value.trim();
+      const intention = document.getElementById('promptIntention').value.trim();
+      const notes = document.getElementById('promptNotes').value.trim();
+
+      if (!livedUp && !slipped && !intention && !notes) {
+        showToast('Write a brief note in at least one prompt before saving.');
+        return;
+      }
+
+      const valuesToSave = selectedValueIds.length > 0 ? [...selectedValueIds] : [weeklyFocusId];
+      const payload = {
+        date,
+        valueIds: valuesToSave,
+        livedUp,
+        slipped,
+        intention,
+        notes,
+        updatedAt: Date.now()
+      };
+
+      const saveBtn = document.getElementById('saveReflectionBtn');
+      saveBtn.disabled = true;
+
+      try {
+        if (editingEntryId) {
+          if (isFirebaseReady && currentUser && db) {
+            const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'reflections', editingEntryId);
+            await updateDoc(docRef, payload);
+          } else {
+            const idx = reflections.findIndex(r => r.id === editingEntryId);
+            if (idx !== -1) reflections[idx] = { ...reflections[idx], ...payload };
+            renderAll();
+          }
+          showToast('Reflection updated.');
+          cancelEdit();
+        } else {
+          payload.createdAt = Date.now();
+          if (isFirebaseReady && currentUser && db) {
+            const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'reflections');
+            await addDoc(colRef, payload);
+          } else {
+            reflections.unshift({ id: 'local-' + Date.now(), ...payload });
+            renderAll();
+          }
+          showToast('Reflection saved to your journal.');
+          resetForm();
+        }
+      } catch (err) {
+        console.error('Failed to save reflection:', err);
+        showToast('Could not save reflection. Please try again.');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    };
+
+    window.resetForm = function() {
+      document.getElementById('entryDate').value = getTodayISO();
+      document.getElementById('promptLivedUp').value = '';
+      document.getElementById('promptSlipped').value = '';
+      document.getElementById('promptIntention').value = '';
+      document.getElementById('promptNotes').value = '';
+      selectedValueIds = [weeklyFocusId];
+      renderValueSelector();
+    };
+
+    window.startEditEntry = function(id) {
+      const entry = reflections.find(r => r.id === id);
+      if (!entry) return;
+
+      editingEntryId = id;
+      document.getElementById('formHeading').textContent = 'Edit Reflection';
+      document.getElementById('saveBtnText').textContent = 'Update Reflection';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      document.getElementById('entryDate').value = entry.date || getTodayISO();
+      document.getElementById('promptLivedUp').value = entry.livedUp || '';
+      document.getElementById('promptSlipped').value = entry.slipped || '';
+      document.getElementById('promptIntention').value = entry.intention || '';
+      document.getElementById('promptNotes').value = entry.notes || '';
+      selectedValueIds = Array.isArray(entry.valueIds) && entry.valueIds.length ? [...entry.valueIds] : [weeklyFocusId];
+
+      renderValueSelector();
+      switchTab('reflect');
+    };
+
+    window.cancelEdit = function() {
+      editingEntryId = null;
+      document.getElementById('formHeading').textContent = "Record Today's Reflection";
+      document.getElementById('saveBtnText').textContent = 'Save Reflection';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      resetForm();
+    };
+
+    window.openDeleteModal = function(id) {
+      pendingDeleteId = id;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeDeleteModal = function() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('deleteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.confirmDeleteEntry = async function() {
+      if (!pendingDeleteId) return;
+      const idToDelete = pendingDeleteId;
+      closeDeleteModal();
+
+      try {
+        if (isFirebaseReady && currentUser && db) {
+          const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'reflections', idToDelete);
+          await deleteDoc(docRef);
+        } else {
+          reflections = reflections.filter(r => r.id !== idToDelete);
+          renderAll();
+        }
+        if (editingEntryId === idToDelete) cancelEdit();
+        showToast('Reflection deleted.');
+      } catch (err) {
+        console.error('Error deleting entry:', err);
+        showToast('Could not delete entry.');
+      }
+    };
+
+    // =========================================================================
+    // 7. RENDERING VIEWS
+    // =========================================================================
+    function getCountsByValue() {
+      const counts = {};
+      MORAL_VALUES.forEach(v => counts[v.id] = 0);
+      reflections.forEach(entry => {
+        (entry.valueIds || []).forEach(vid => {
+          if (counts[vid] !== undefined) counts[vid]++;
+        });
+      });
+      return counts;
+    }
+
+    function renderWeeklyFocus() {
+      const val = MORAL_VALUES.find(v => v.id === weeklyFocusId) || MORAL_VALUES[0];
+      document.getElementById('focusTitle').innerHTML =
+        `${val.name} <span class="italic font-normal text-goldMuted dark:text-goldSoft text-xl sm:text-2xl ml-1">— ${val.transliteration}</span>`;
+      document.getElementById('focusVerse').textContent = val.verse;
+      document.getElementById('focusDesc').textContent = val.description;
+      document.getElementById('focusPractice').textContent = val.dailyPractice;
+    }
+
+    window.setWeeklyFocus = function(id) {
+      weeklyFocusId = id;
+      if (!editingEntryId) {
+        selectedValueIds = [id];
+      }
+      savePreferences();
+      renderAll();
+      const val = MORAL_VALUES.find(v => v.id === id);
+      showToast(`${val.name} (${val.transliteration}) set as Weekly Focus.`);
+    };
+
+    window.reflectOnValue = function(id) {
+      if (editingEntryId) cancelEdit();
+      selectedValueIds = [id];
+      renderValueSelector();
+      switchTab('reflect');
+    };
+
+    function renderValuesGrid() {
+      const counts = getCountsByValue();
+      const grid = document.getElementById('valuesGrid');
+
+      grid.innerHTML = MORAL_VALUES.map((v, index) => {
+        const isFocus = v.id === weeklyFocusId;
+        const count = counts[v.id] || 0;
+        return `
+          <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border ${
+            isFocus ? 'border-goldSoft ring-1 ring-goldSoft/30' : 'border-stone-200/80 dark:border-nightBorder'
+          } shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div>
+                  <span class="text-[11px] font-semibold uppercase tracking-widest text-stone-400">${String(index + 1).padStart(2, '0')} &middot; ${v.verse}</span>
+                  <h3 class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100 mt-0.5">
+                    ${v.name} <span class="italic font-normal text-goldMuted dark:text-goldSoft text-xl">— ${v.transliteration}</span>
+                  </h3>
+                </div>
+                <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-parchmentDark dark:bg-nightBg text-stone-600 dark:text-stone-300">
+                  ${count} ${count === 1 ? 'entry' : 'entries'}
+                </span>
+              </div>
+              <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
+                ${v.description}
+              </p>
+              <div class="bg-parchment dark:bg-nightBg/70 rounded-xl p-3.5 border border-stone-200/60 dark:border-nightBorder mb-5">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft mb-1">Daily Practice</p>
+                <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">${v.dailyPractice}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-2 border-t border-stone-100 dark:border-nightBorder">
+              <button onclick="setWeeklyFocus('${v.id}')"
+                class="flex-1 py-2 px-3 rounded-xl text-xs font-medium border transition-colors ${
+                  isFocus
+                    ? 'bg-goldSoft/15 border-goldSoft text-goldMuted dark:text-goldSoft cursor-default'
+                    : 'border-stone-200 dark:border-nightBorder text-stone-600 dark:text-stone-300 hover:border-goldSoft hover:text-emeraldDeep dark:hover:text-goldSoft'
+                }">
+                ${isFocus ? '★ Weekly Focus' : 'Set as Weekly Focus'}
+              </button>
+              <button onclick="reflectOnValue('${v.id}')"
+                class="flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-emeraldDeep hover:bg-emeraldMid text-white transition-colors">
+                Reflect on This
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateFilterDropdown() {
+      const select = document.getElementById('journalFilter');
+      if (select.options.length > 1) return;
+      MORAL_VALUES.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = `${v.name} (${v.transliteration})`;
+        select.appendChild(opt);
+      });
+    }
+
+    window.toggleExpandEntry = function(id) {
+      if (expandedEntryIds.has(id)) {
+        expandedEntryIds.delete(id);
+      } else {
+        expandedEntryIds.add(id);
+      }
+      renderJournal();
+    };
+
+    window.renderJournal = function() {
+      const list = document.getElementById('journalList');
+      const query = (document.getElementById('journalSearch').value || '').toLowerCase().trim();
+      const filterVal = document.getElementById('journalFilter').value;
+
+      const filtered = reflections.filter(entry => {
+        const matchesFilter = filterVal === 'all' || (entry.valueIds || []).includes(filterVal);
+        if (!matchesFilter) return false;
+        if (!query) return true;
+
+        const valueNames = (entry.valueIds || [])
+          .map(vid => {
+            const v = MORAL_VALUES.find(m => m.id === vid);
+            return v ? `${v.name} ${v.transliteration}` : '';
+          })
+          .join(' ');
+
+        const searchable = `${entry.livedUp || ''} ${entry.slipped || ''} ${entry.intention || ''} ${entry.notes || ''} ${valueNames}`.toLowerCase();
+        return searchable.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white dark:bg-nightCard rounded-2xl p-10 text-center border border-stone-200/80 dark:border-nightBorder">
+            <p class="font-serif text-2xl text-emeraldDeep dark:text-stone-200">No reflections found</p>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-1.5 max-w-md mx-auto">
+              ${reflections.length === 0
+                ? 'Begin your nightly muhasabah by recording your first reflection.'
+                : 'Try adjusting your search or moral value filter.'}
+            </p>
+            ${reflections.length === 0 ? `
+              <button onclick="switchTab('reflect')" class="mt-5 px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium transition-colors">
+                Write First Reflection
+              </button>
+            ` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map(entry => {
+        const isExpanded = expandedEntryIds.has(entry.id);
+        const valueBadges = (entry.valueIds || []).map(vid => {
+          const v = MORAL_VALUES.find(m => m.id === vid);
+          if (!v) return '';
+          return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emeraldDeep/10 dark:bg-goldSoft/15 text-emeraldDeep dark:text-goldSoft">${v.name}</span>`;
+        }).join('');
+
+        const previewText = entry.livedUp || entry.intention || entry.notes || entry.slipped || '';
+
+        return `
+          <article class="bg-white dark:bg-nightCard rounded-2xl p-5 sm:p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm transition-all">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-2 cursor-pointer flex-1" onclick="toggleExpandEntry('${entry.id}')">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-serif text-lg font-semibold text-emeraldDeep dark:text-stone-100">${formatDisplayDate(entry.date)}</span>
+                  <div class="flex flex-wrap gap-1.5">${valueBadges}</div>
+                </div>
+                ${!isExpanded ? `
+                  <p class="text-sm text-stone-600 dark:text-stone-300 line-clamp-2 leading-relaxed">
+                    ${escapeHtml(previewText)}
+                  </p>
+                ` : ''}
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="toggleExpandEntry('${entry.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-500 hover:text-emeraldDeep dark:text-stone-400 dark:hover:text-goldSoft hover:bg-parchmentDark dark:hover:bg-nightBg transition-colors">
+                  ${isExpanded ? 'Collapse' : 'Read'}
+                </button>
+                <button onclick="startEditEntry('${entry.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-500 hover:text-emeraldDeep dark:text-stone-400 dark:hover:text-goldSoft hover:bg-parchmentDark dark:hover:bg-nightBg transition-colors">
+                  Edit
+                </button>
+                <button onclick="openDeleteModal('${entry.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors">
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            ${isExpanded ? `
+              <div class="mt-5 pt-5 border-t border-stone-100 dark:border-nightBorder space-y-4 animate-fade-in">
+                ${entry.livedUp ? `
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft mb-1">Where I lived up to this value</p>
+                    <p class="text-sm text-stone-700 dark:text-stone-200 whitespace-pre-line leading-relaxed">${escapeHtml(entry.livedUp)}</p>
+                  </div>
+                ` : ''}
+                ${entry.slipped ? `
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">Where I slipped or felt tested</p>
+                    <p class="text-sm text-stone-700 dark:text-stone-200 whitespace-pre-line leading-relaxed">${escapeHtml(entry.slipped)}</p>
+                  </div>
+                ` : ''}
+                ${entry.intention ? `
+                  <div class="bg-parchment dark:bg-nightBg/70 rounded-xl p-3.5 border border-stone-200/60 dark:border-nightBorder">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-goldMuted dark:text-goldSoft mb-1">Intention for tomorrow</p>
+                    <p class="text-sm text-stone-800 dark:text-stone-100 leading-relaxed">${escapeHtml(entry.intention)}</p>
+                  </div>
+                ` : ''}
+                ${entry.notes ? `
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">Additional Notes &amp; Gratitude</p>
+                    <p class="text-sm text-stone-700 dark:text-stone-200 whitespace-pre-line leading-relaxed">${escapeHtml(entry.notes)}</p>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    };
+
+    function calculateStreak() {
+      if (reflections.length === 0) return 0;
+      const uniqueDates = new Set(reflections.map(r => r.date).filter(Boolean));
+      if (uniqueDates.size === 0) return 0;
+
+      let streak = 0;
+      const today = new Date();
+      const offset = today.getTimezoneOffset() * 60000;
+      let cursor = new Date(today - offset);
+
+      const todayStr = cursor.toISOString().split('T')[0];
+      // If no reflection today yet, check if yesterday has one so streak doesn't prematurely show 0
+      if (!uniqueDates.has(todayStr)) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      while (true) {
+        const iso = cursor.toISOString().split('T')[0];
+        if (uniqueDates.has(iso)) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderInsights() {
+      const counts = getCountsByValue();
+      const total = reflections.length;
+      const streak = calculateStreak();
+      const explored = Object.values(counts).filter(c => c > 0).length;
+      const maxCount = Math.max(1, ...Object.values(counts));
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statStreak').innerHTML = `${streak} <span class="text-lg font-sans font-normal text-stone-400">${streak === 1 ? 'day' : 'days'}</span>`;
+      document.getElementById('statExplored').innerHTML = `${explored} <span class="text-lg font-sans font-normal text-stone-400">/ 10</span>`;
+
+      const breakdown = document.getElementById('insightsBreakdown');
+      breakdown.innerHTML = MORAL_VALUES.map(v => {
+        const count = counts[v.id] || 0;
+        const widthPct = count === 0 ? 0 : Math.max(6, Math.round((count / maxCount) * 100));
+        return `
+          <div class="group">
+            <div class="flex items-center justify-between text-sm mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-stone-800 dark:text-stone-200">${v.name}</span>
+                <span class="font-serif italic text-goldMuted dark:text-goldSoft">${v.transliteration}</span>
+              </div>
+              <span class="text-xs font-medium text-stone-500 dark:text-stone-400">
+                ${count} ${count === 1 ? 'reflection' : 'reflections'}
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-parchmentDark dark:bg-nightBg rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500 ${
+                count > 0 ? 'bg-emeraldDeep dark:bg-goldSoft' : 'bg-transparent'
+              }" style="width: ${widthPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderWeeklyFocus();
+      renderValueSelector();
+      renderValuesGrid();
+      renderJournal();
+      renderInsights();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('entryDate').value = getTodayISO();
+      populateFilterDropdown();
+      updateTimerUI();
+      switchTab('reflect');
+      renderAll();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
