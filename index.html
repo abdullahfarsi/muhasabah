@@ -40,7 +40,7 @@
   </script>
 
   <style>
-    /* Subtle Islamic geometric border pattern (minimal & clean) */
+    /* Subtle Islamic geometric border pattern */
     .geometric-accent {
       background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A059' stroke-opacity='0.22' stroke-width='0.8'%3E%3Cpath d='M20 4L24.5 15.5L36 20L24.5 24.5L20 36L15.5 24.5L4 20L15.5 15.5Z'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");
       background-repeat: repeat-x;
@@ -82,333 +82,488 @@
   <!-- Subtle top geometric border strip -->
   <div class="h-3 w-full geometric-accent opacity-80"></div>
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 bg-parchment/90 dark:bg-nightBg/90 backdrop-blur-md border-b border-stone-200/80 dark:border-nightBorder transition-colors duration-300">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-      <!-- Brand / Title -->
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('reflect')">
-        <!-- Minimal 8-point Islamic star emblem -->
-        <div class="w-9 h-9 rounded-xl bg-emeraldDeep dark:bg-emeraldDeep/90 text-goldSoft flex items-center justify-center shadow-sm border border-goldSoft/30 shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+  <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+  <div id="authScreen" class="hidden min-h-[calc(100vh-0.75rem)] flex items-center justify-center px-4 py-10 animate-fade-in">
+    <div class="w-full max-w-md bg-white dark:bg-nightCard rounded-3xl p-7 sm:p-9 border border-stone-200/80 dark:border-nightBorder shadow-md">
+      <!-- Brand Header -->
+      <div class="text-center mb-7">
+        <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldSoft flex items-center justify-center shadow-sm border border-goldSoft/30 mx-auto mb-3.5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
             <circle cx="12" cy="12" r="2.2" fill="currentColor" />
           </svg>
         </div>
+        <h1 class="font-serif text-3xl font-semibold text-emeraldDeep dark:text-stone-100 tracking-wide">
+          Muhasabah
+        </h1>
+        <p class="text-xs text-stone-500 dark:text-stone-400 tracking-wider uppercase mt-1">
+          Daily Moral Reflection
+        </p>
+      </div>
+
+      <!-- Auth Mode Tabs -->
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-parchmentDark/90 dark:bg-nightBg border border-stone-200/70 dark:border-nightBorder mb-6">
+        <button type="button" id="tabSignIn" onclick="setAuthMode('signin')"
+          class="py-2 rounded-lg text-sm font-medium transition-all bg-emeraldDeep text-white shadow-sm">
+          Sign In
+        </button>
+        <button type="button" id="tabSignUp" onclick="setAuthMode('signup')"
+          class="py-2 rounded-lg text-sm font-medium transition-all text-stone-600 dark:text-stone-300 hover:text-emeraldDeep">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Auth Error Box -->
+      <div id="authError" class="hidden mb-4 p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300 leading-relaxed">
+      </div>
+
+      <!-- Auth Form -->
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="authNameField" class="hidden">
+          <label for="authName" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5">
+            Display Name
+          </label>
+          <input type="text" id="authName" autocomplete="name" placeholder="Your name"
+            class="w-full rounded-xl bg-parchment dark:bg-nightBg border border-stone-200 dark:border-nightBorder px-4 py-2.5 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft" />
+        </div>
+
         <div>
-          <h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-emeraldDeep dark:text-stone-100 leading-none">
-            Muhasabah
-          </h1>
-          <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 tracking-wider uppercase mt-0.5">
-            Daily Moral Reflection
-          </p>
+          <label for="authEmail" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5">
+            Email Address
+          </label>
+          <input type="email" id="authEmail" required autocomplete="email" placeholder="you@example.com"
+            class="w-full rounded-xl bg-parchment dark:bg-nightBg border border-stone-200 dark:border-nightBorder px-4 py-2.5 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft" />
+        </div>
+
+        <div>
+          <label for="authPassword" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1.5">
+            Password
+          </label>
+          <input type="password" id="authPassword" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"
+            class="w-full rounded-xl bg-parchment dark:bg-nightBg border border-stone-200 dark:border-nightBorder px-4 py-2.5 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft" />
+        </div>
+
+        <button type="submit" id="authSubmitBtn"
+          class="w-full py-3 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium shadow-sm transition-all mt-2">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Divider & Guest Mode Option -->
+      <div class="mt-6 pt-5 border-t border-stone-200/70 dark:border-nightBorder text-center space-y-2.5">
+        <button type="button" onclick="enterGuestMode()"
+          class="text-sm font-medium text-emeraldDeep dark:text-goldSoft hover:underline transition-colors">
+          Continue Locally (Guest Mode)
+        </button>
+        <p class="text-[11px] text-stone-400 dark:text-stone-500 leading-relaxed">
+          Accounts and Guest Mode save your reflections privately in this browser automatically.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell" class="hidden">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-parchment/90 dark:bg-nightBg/90 backdrop-blur-md border-b border-stone-200/80 dark:border-nightBorder transition-colors duration-300">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('reflect')">
+          <div class="w-9 h-9 rounded-xl bg-emeraldDeep dark:bg-emeraldDeep/90 text-goldSoft flex items-center justify-center shadow-sm border border-goldSoft/30 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+              <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-emeraldDeep dark:text-stone-100 leading-none">
+              Muhasabah
+            </h1>
+            <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 tracking-wider uppercase mt-0.5">
+              Daily Moral Reflection
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-1 bg-parchmentDark/80 dark:bg-nightCard p-1 rounded-xl border border-stone-200/70 dark:border-nightBorder">
+          <button data-tab="reflect" onclick="switchTab('reflect')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+            Reflect
+          </button>
+          <button data-tab="learn" onclick="switchTab('learn')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+            Learn
+          </button>
+          <button data-tab="values" onclick="switchTab('values')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+            10 Values
+          </button>
+          <button data-tab="journal" onclick="switchTab('journal')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+            Journal
+          </button>
+          <button data-tab="insights" onclick="switchTab('insights')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+            Insights
+          </button>
+        </nav>
+
+        <!-- Night Mode Toggle, User Profile & Sync Status -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <span id="syncIndicator" class="hidden lg:inline-flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400 px-2.5 py-1 rounded-full bg-parchmentDark/80 dark:bg-nightCard border border-stone-200/60 dark:border-nightBorder" title="Storage Status">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-600/80"></span>
+            <span id="syncText">Saved Locally</span>
+          </span>
+
+          <!-- User Pill & Sign Out / Sign In -->
+          <div id="userControls" class="flex items-center gap-1.5 bg-white dark:bg-nightCard border border-stone-200/80 dark:border-nightBorder rounded-xl pl-1.5 pr-2.5 py-1 shadow-sm">
+            <div id="userAvatar" class="w-6 h-6 rounded-lg bg-emeraldDeep text-goldSoft text-xs font-semibold flex items-center justify-center uppercase">
+              G
+            </div>
+            <span id="userDisplayName" class="hidden sm:inline text-xs font-medium text-stone-700 dark:text-stone-200 max-w-[96px] truncate">
+              Guest
+            </span>
+            <button id="authActionBtn" onclick="handleHeaderAuthAction()"
+              class="ml-1 text-[11px] font-medium text-stone-500 hover:text-emeraldDeep dark:text-stone-400 dark:hover:text-goldSoft transition-colors">
+              Sign Out
+            </button>
+          </div>
+
+          <button id="nightModeToggle" onclick="toggleNightMode()" aria-label="Toggle Night Mode"
+            class="p-2.5 rounded-xl bg-white dark:bg-nightCard border border-stone-200/80 dark:border-nightBorder text-stone-600 dark:text-goldSoft hover:border-goldSoft/60 transition-all shadow-sm">
+            <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <!-- Desktop Navigation Tabs -->
-      <nav class="hidden md:flex items-center gap-1 bg-parchmentDark/80 dark:bg-nightCard p-1 rounded-xl border border-stone-200/70 dark:border-nightBorder">
-        <button data-tab="reflect" onclick="switchTab('reflect')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+      <!-- Mobile Navigation Tabs -->
+      <div class="md:hidden border-t border-stone-200/60 dark:border-nightBorder px-2 py-2 flex items-center justify-between gap-1 bg-parchment/95 dark:bg-nightBg/95">
+        <button data-tab="reflect" onclick="switchTab('reflect')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
           Reflect
         </button>
-        <button data-tab="values" onclick="switchTab('values')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
-          The 10 Values
+        <button data-tab="learn" onclick="switchTab('learn')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
+          Learn
         </button>
-        <button data-tab="journal" onclick="switchTab('journal')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+        <button data-tab="values" onclick="switchTab('values')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
+          Values
+        </button>
+        <button data-tab="journal" onclick="switchTab('journal')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
           Journal
         </button>
-        <button data-tab="insights" onclick="switchTab('insights')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all">
+        <button data-tab="insights" onclick="switchTab('insights')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
           Insights
         </button>
-      </nav>
-
-      <!-- Night Mode Toggle & Sync Status -->
-      <div class="flex items-center gap-2.5">
-        <span id="syncIndicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-stone-400 dark:text-stone-500" title="Cloud Sync Status">
-          <span class="w-2 h-2 rounded-full bg-emerald-600/70"></span>
-          <span id="syncText">Connecting...</span>
-        </span>
-        <button id="nightModeToggle" onclick="toggleNightMode()" aria-label="Toggle Night Mode"
-          class="p-2.5 rounded-xl bg-white dark:bg-nightCard border border-stone-200/80 dark:border-nightBorder text-stone-600 dark:text-goldSoft hover:border-goldSoft/60 transition-all shadow-sm">
-          <!-- Moon Icon (shown in light mode) -->
-          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-          </svg>
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="5" />
-            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-          </svg>
-        </button>
       </div>
-    </div>
+    </header>
 
-    <!-- Mobile Navigation Tabs -->
-    <div class="md:hidden border-t border-stone-200/60 dark:border-nightBorder px-3 py-2 flex items-center justify-between gap-1 bg-parchment/95 dark:bg-nightBg/95">
-      <button data-tab="reflect" onclick="switchTab('reflect')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
-        Reflect
-      </button>
-      <button data-tab="values" onclick="switchTab('values')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
-        10 Values
-      </button>
-      <button data-tab="journal" onclick="switchTab('journal')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
-        Journal
-      </button>
-      <button data-tab="insights" onclick="switchTab('insights')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-center transition-all">
-        Insights
-      </button>
-    </div>
-  </header>
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 pb-20">
 
-  <!-- Main Content Container -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 pb-20">
-
-    <!-- ==================== VIEW 1: REFLECT ==================== -->
-    <section id="view-reflect" class="view-section animate-fade-in space-y-8">
-      <!-- Top Row: Weekly Focus Card + 2-Minute Quiet Timer -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Pinned Weekly Focus Value -->
-        <div class="lg:col-span-2 bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-7 border border-stone-200/80 dark:border-nightBorder shadow-sm relative overflow-hidden">
-          <div class="absolute top-0 left-0 w-1.5 h-full bg-emeraldDeep dark:bg-goldSoft/80"></div>
-          <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
-            <div>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-goldMuted dark:text-goldSoft">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
-                Weekly Focus Value
-              </span>
-              <h2 id="focusTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-emeraldDeep dark:text-stone-100 mt-1">
-                Justice <span class="italic font-normal text-goldMuted dark:text-goldSoft text-xl sm:text-2xl ml-1">— Adl</span>
-              </h2>
+      <!-- ==================== VIEW 1: REFLECT ==================== -->
+      <section id="view-reflect" class="view-section animate-fade-in space-y-8">
+        <!-- Top Row: Weekly Focus Card + 2-Minute Quiet Timer -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Pinned Weekly Focus Value -->
+          <div class="lg:col-span-2 bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-7 border border-stone-200/80 dark:border-nightBorder shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-emeraldDeep dark:bg-goldSoft/80"></div>
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-goldMuted dark:text-goldSoft">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                  Weekly Focus Value
+                </span>
+                <h2 id="focusTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-emeraldDeep dark:text-stone-100 mt-1">
+                  Justice <span class="italic font-normal text-goldMuted dark:text-goldSoft text-xl sm:text-2xl ml-1">— Adl</span>
+                </h2>
+              </div>
+              <button onclick="switchTab('values')" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-stone-200 dark:border-nightBorder text-stone-600 dark:text-stone-300 hover:border-goldSoft hover:text-emeraldDeep dark:hover:text-goldSoft transition-colors">
+                Change Focus
+              </button>
             </div>
-            <button onclick="switchTab('values')" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-stone-200 dark:border-nightBorder text-stone-600 dark:text-stone-300 hover:border-goldSoft hover:text-emeraldDeep dark:hover:text-goldSoft transition-colors">
-              Change Focus
-            </button>
+            <p id="focusVerse" class="text-xs font-medium text-stone-400 dark:text-stone-400 mb-2">Quran 4:135</p>
+            <p id="focusDesc" class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4"></p>
+            <div class="bg-parchment dark:bg-nightBg/70 rounded-xl p-4 border border-stone-200/60 dark:border-nightBorder">
+              <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft mb-1">Daily Practice</p>
+              <p id="focusPractice" class="text-sm text-stone-700 dark:text-stone-200 leading-relaxed"></p>
+            </div>
           </div>
-          <p id="focusVerse" class="text-xs font-medium text-stone-400 dark:text-stone-400 mb-2">Quran 4:135</p>
-          <p id="focusDesc" class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4"></p>
-          <div class="bg-parchment dark:bg-nightBg/70 rounded-xl p-4 border border-stone-200/60 dark:border-nightBorder">
-            <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft mb-1">Daily Practice</p>
-            <p id="focusPractice" class="text-sm text-stone-700 dark:text-stone-200 leading-relaxed"></p>
+
+          <!-- 2-Minute Quiet Reflection Timer -->
+          <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-400">Quiet Muhasabah</span>
+                <span id="timerStatusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-parchmentDark dark:bg-nightBg text-stone-500 dark:text-stone-400">2 min pause</span>
+              </div>
+              <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                Take two quiet minutes to breathe and review your day before checking in.
+              </p>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="my-5 flex flex-col items-center justify-center">
+              <div id="timerDisplay" class="font-serif text-5xl font-semibold tracking-wider text-emeraldDeep dark:text-stone-100 tabular-nums">
+                02:00
+              </div>
+              <div class="w-full h-1.5 bg-parchmentDark dark:bg-nightBg rounded-full overflow-hidden mt-4">
+                <div id="timerProgress" class="h-full bg-goldSoft transition-all duration-500 rounded-full" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Timer Controls -->
+            <div class="flex items-center justify-center gap-2">
+              <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium transition-colors shadow-sm">
+                Start
+              </button>
+              <button onclick="resetTimer()" class="py-2.5 px-4 rounded-xl bg-parchmentDark dark:bg-nightBg hover:bg-stone-200/70 dark:hover:bg-nightBorder text-stone-700 dark:text-stone-300 text-sm font-medium transition-colors">
+                Reset
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- 2-Minute Quiet Reflection Timer -->
-        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-400">Quiet Muhasabah</span>
-              <span id="timerStatusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-parchmentDark dark:bg-nightBg text-stone-500 dark:text-stone-400">2 min pause</span>
+        <!-- Guided Interactive Reflection Check-In Card -->
+        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-8 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-stone-200/70 dark:border-nightBorder">
+            <div>
+              <h3 id="formHeading" class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100">
+                Guided Daily Check-In
+              </h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                Tap through the questions below—no lengthy typing required.
+              </p>
             </div>
-            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-              Take two quiet minutes to breathe and review your day before writing.
+            <div class="flex items-center gap-2">
+              <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden text-xs font-medium px-3 py-2 rounded-lg text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 transition-colors">
+                Cancel Edit
+              </button>
+              <input type="date" id="entryDate"
+                class="text-sm px-3.5 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-stone-200 dark:border-nightBorder text-stone-700 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft" />
+            </div>
+          </div>
+
+          <form id="reflectionForm" onsubmit="handleSaveReflection(event)" class="space-y-7">
+            <!-- Step 1: Value Selector -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2.5">
+                1. Which Moral Value are you reflecting on today?
+              </label>
+              <div id="valueSelectorGrid" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Step 2: Alignment Scale (1-5) -->
+            <div>
+              <label class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-2.5">
+                2. How closely did your actions align with <span id="qValueName1" class="italic text-goldMuted dark:text-goldSoft">Justice</span> today?
+              </label>
+              <div id="alignmentScaleGrid" class="grid grid-cols-5 gap-2"></div>
+            </div>
+
+            <!-- Step 3: Where did this come up? (Multi-select chips) -->
+            <div>
+              <label class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-2.5">
+                3. Where did this value come up today? <span class="text-xs font-sans font-normal text-stone-400">(Select all that apply)</span>
+              </label>
+              <div id="contextChipsGrid" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Step 4: Multiple Choice — Lived Up -->
+            <div>
+              <label class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-2.5">
+                4. Where did you live up to <span id="qValueName2" class="italic text-goldMuted dark:text-goldSoft">Justice</span> today?
+              </label>
+              <div id="mcLivedUpGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Step 5: Multiple Choice — Felt Tested -->
+            <div>
+              <label class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-2.5">
+                5. Where did you slip or feel most tested?
+              </label>
+              <div id="mcTestedGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Step 6: Multiple Choice — Tomorrow's Intention -->
+            <div>
+              <label class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-2.5">
+                6. Pick one small intention to carry into tomorrow:
+              </label>
+              <div id="mcIntentionGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Optional Collapsible Personal Note -->
+            <div class="pt-1">
+              <button type="button" onclick="toggleOptionalNote()"
+                class="text-xs font-medium text-emeraldDeep dark:text-goldSoft hover:underline flex items-center gap-1.5">
+                <svg id="optionalNoteChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+                <span>Add a brief personal note or gratitude (optional)</span>
+              </button>
+              <div id="optionalNoteWrapper" class="hidden mt-3">
+                <textarea id="promptNotes" rows="2" placeholder="Optional: a quick du'a, gratitude, or extra thought..."
+                  class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all resize-y"></textarea>
+              </div>
+            </div>
+
+            <!-- Submit Bar -->
+            <div class="pt-3 border-t border-stone-100 dark:border-nightBorder flex items-center justify-end gap-3">
+              <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 transition-colors">
+                Reset Choices
+              </button>
+              <button type="submit" id="saveReflectionBtn"
+                class="px-7 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium shadow-sm transition-all flex items-center gap-2">
+                <svg class="w-4 h-4 text-goldSoft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span id="saveBtnText">Save Check-In</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: LEARN ==================== -->
+      <section id="view-learn" class="view-section hidden animate-fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-goldMuted dark:text-goldSoft">Interactive Learning Path</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-0.5">
+              Learn the 10 Quranic Morals
+            </h2>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
+              Explore the meaning, Quranic foundation, everyday examples, and practice scenario for each virtue.
             </p>
           </div>
-
-          <!-- Timer Display -->
-          <div class="my-5 flex flex-col items-center justify-center">
-            <div id="timerDisplay" class="font-serif text-5xl font-semibold tracking-wider text-emeraldDeep dark:text-stone-100 tabular-nums">
-              02:00
+          <div class="bg-white dark:bg-nightCard rounded-2xl px-4 py-3 border border-stone-200/80 dark:border-nightBorder shadow-sm min-w-[200px]">
+            <div class="flex items-center justify-between text-xs font-medium mb-1.5">
+              <span class="text-stone-500 dark:text-stone-400">Course Progress</span>
+              <span id="learnProgressText" class="text-emeraldDeep dark:text-goldSoft font-semibold">0 / 10 Learned</span>
             </div>
-            <!-- Subtle progress bar -->
-            <div class="w-full h-1.5 bg-parchmentDark dark:bg-nightBg rounded-full overflow-hidden mt-4">
-              <div id="timerProgress" class="h-full bg-goldSoft transition-all duration-500 rounded-full" style="width: 100%;"></div>
+            <div class="w-full h-2 bg-parchmentDark dark:bg-nightBg rounded-full overflow-hidden">
+              <div id="learnProgressBar" class="h-full bg-emeraldDeep dark:bg-goldSoft rounded-full transition-all duration-500" style="width: 0%;"></div>
             </div>
-          </div>
-
-          <!-- Timer Controls -->
-          <div class="flex items-center justify-center gap-2">
-            <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium transition-colors shadow-sm">
-              Start
-            </button>
-            <button onclick="resetTimer()" class="py-2.5 px-4 rounded-xl bg-parchmentDark dark:bg-nightBg hover:bg-stone-200/70 dark:hover:bg-nightBorder text-stone-700 dark:text-stone-300 text-sm font-medium transition-colors">
-              Reset
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Reflection Form Card -->
-      <div class="bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-8 border border-stone-200/80 dark:border-nightBorder shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-stone-200/70 dark:border-nightBorder">
-          <div>
-            <h3 id="formHeading" class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100">
-              Record Today's Reflection
-            </h3>
-            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
-              All prompts are optional—write as little or as much as feels honest.
-            </p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden text-xs font-medium px-3 py-2 rounded-lg text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 transition-colors">
-              Cancel Edit
-            </button>
-            <input type="date" id="entryDate"
-              class="text-sm px-3.5 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-stone-200 dark:border-nightBorder text-stone-700 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft" />
           </div>
         </div>
 
-        <form id="reflectionForm" onsubmit="handleSaveReflection(event)" class="space-y-6">
-          <!-- Value Selector (Multi-select pills with primary indicator) -->
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2.5">
-              Moral Value(s) Reflected On
-            </label>
-            <div id="valueSelectorGrid" class="flex flex-wrap gap-2">
-              <!-- Populated by JS -->
-            </div>
-          </div>
+        <!-- Lesson Selector Pills -->
+        <div id="learnModuleNav" class="flex flex-wrap gap-2"></div>
 
-          <!-- Guided Prompts -->
-          <div class="space-y-5">
-            <div>
-              <label for="promptLivedUp" class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-1.5">
-                Where did I live up to this value today?
-              </label>
-              <textarea id="promptLivedUp" rows="3" placeholder="A moment of patience, honesty, or quiet kindness..."
-                class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all resize-y"></textarea>
-            </div>
+        <!-- Active Lesson Content Card -->
+        <div id="learnLessonContainer" class="space-y-6"></div>
+      </section>
 
-            <div>
-              <label for="promptSlipped" class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-1.5">
-                Where did I slip or feel tested?
-              </label>
-              <textarea id="promptSlipped" rows="3" placeholder="Reflect gently without harshness—awareness is the first step..."
-                class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all resize-y"></textarea>
-            </div>
-
-            <div>
-              <label for="promptIntention" class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-1.5">
-                One small intention for tomorrow
-              </label>
-              <input type="text" id="promptIntention" placeholder="A simple, concrete step to carry into tomorrow..."
-                class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all" />
-            </div>
-
-            <div>
-              <label for="promptNotes" class="block font-serif text-lg font-medium text-emeraldDeep dark:text-stone-200 mb-1.5">
-                Additional Notes &amp; Gratitude
-              </label>
-              <textarea id="promptNotes" rows="3" placeholder="Freeform thoughts, du'a, or blessings you're grateful for today..."
-                class="w-full rounded-xl bg-parchment dark:bg-nightBg/80 border border-stone-200/90 dark:border-nightBorder px-4 py-3 text-sm text-stone-800 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-goldSoft/40 focus:border-goldSoft transition-all resize-y"></textarea>
-            </div>
-          </div>
-
-          <!-- Submit Bar -->
-          <div class="pt-2 flex items-center justify-end gap-3">
-            <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 transition-colors">
-              Clear
-            </button>
-            <button type="submit" id="saveReflectionBtn"
-              class="px-7 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium shadow-sm transition-all flex items-center gap-2">
-              <svg class="w-4 h-4 text-goldSoft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-              <span id="saveBtnText">Save Reflection</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: THE 10 VALUES ==================== -->
-    <section id="view-values" class="view-section hidden animate-fade-in space-y-6">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emeraldDeep dark:text-stone-100">
-          The 10 Quranic Moral Values
-        </h2>
-        <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed">
-          Choose one virtue each week as your anchor, or select any value below to begin a quiet reflection.
-        </p>
-      </div>
-
-      <div id="valuesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: JOURNAL ==================== -->
-    <section id="view-journal" class="view-section hidden animate-fade-in space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h2 class="font-serif text-3xl font-semibold text-emeraldDeep dark:text-stone-100">
-            Reflection Journal
+      <!-- ==================== VIEW 3: THE 10 VALUES ==================== -->
+      <section id="view-values" class="view-section hidden animate-fade-in space-y-6">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-emeraldDeep dark:text-stone-100">
+            The 10 Quranic Moral Values
           </h2>
-          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
-            Revisit your past reflections, intentions, and moments of growth.
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed">
+            Choose one virtue each week as your anchor, learn its teachings, or begin a quick reflection.
           </p>
         </div>
 
-        <!-- Search & Filter Controls -->
-        <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
-          <div class="relative flex-1 sm:w-56">
-            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
-            </svg>
-            <input type="text" id="journalSearch" oninput="renderJournal()" placeholder="Search entries..."
-              class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder text-sm text-stone-700 dark:text-stone-200 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-goldSoft/40" />
-          </div>
-          <select id="journalFilter" onchange="renderJournal()"
-            class="px-3.5 py-2 rounded-xl bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder text-sm text-stone-700 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-goldSoft/40">
-            <option value="all">All 10 Values</option>
-            <!-- Populated by JS -->
-          </select>
-        </div>
-      </div>
+        <div id="valuesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
 
-      <!-- Entries List -->
-      <div id="journalList" class="space-y-4">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 4: INSIGHTS ==================== -->
-    <section id="view-insights" class="view-section hidden animate-fade-in space-y-8">
-      <div>
-        <h2 class="font-serif text-3xl font-semibold text-emeraldDeep dark:text-stone-100">
-          Gentle Insights
-        </h2>
-        <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
-          A quiet overview of your consistency and balance across the 10 virtues.
-        </p>
-      </div>
-
-      <!-- Summary Stat Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
-          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Total Reflections</p>
-          <p id="statTotal" class="font-serif text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-2">0</p>
-          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Recorded moments of muhasabah</p>
-        </div>
-
-        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
-          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Current Streak</p>
-          <p id="statStreak" class="font-serif text-4xl font-semibold text-goldMuted dark:text-goldSoft mt-2">0 <span class="text-lg font-sans font-normal text-stone-400">days</span></p>
-          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Consecutive days of reflection</p>
-        </div>
-
-        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
-          <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Virtues Explored</p>
-          <p id="statExplored" class="font-serif text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-2">0 <span class="text-lg font-sans font-normal text-stone-400">/ 10</span></p>
-          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Across the Quranic framework</p>
-        </div>
-      </div>
-
-      <!-- Balance Across the 10 Values -->
-      <div class="bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-8 border border-stone-200/80 dark:border-nightBorder shadow-sm">
-        <div class="flex items-center justify-between mb-6">
+      <!-- ==================== VIEW 4: JOURNAL ==================== -->
+      <section id="view-journal" class="view-section hidden animate-fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h3 class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100">Balance Across the 10 Values</h3>
-            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">See which virtues you've nurtured and which ones invite your attention next.</p>
+            <h2 class="font-serif text-3xl font-semibold text-emeraldDeep dark:text-stone-100">
+              Reflection Journal
+            </h2>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
+              Revisit your past check-ins, intentions, and moments of gratitude.
+            </p>
+          </div>
+
+          <!-- Search, Filter & Export Controls -->
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto">
+            <div class="relative flex-1 sm:w-52">
+              <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+              </svg>
+              <input type="text" id="journalSearch" oninput="renderJournal()" placeholder="Search entries..."
+                class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder text-sm text-stone-700 dark:text-stone-200 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-goldSoft/40" />
+            </div>
+            <select id="journalFilter" onchange="renderJournal()"
+              class="px-3.5 py-2 rounded-xl bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder text-sm text-stone-700 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-goldSoft/40">
+              <option value="all">All 10 Values</option>
+            </select>
+            <button type="button" onclick="exportJournalJSON()"
+              class="px-3.5 py-2 rounded-xl bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder hover:border-goldSoft text-sm font-medium text-emeraldDeep dark:text-goldSoft transition-colors flex items-center justify-center gap-1.5 shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>Export JSON</span>
+            </button>
           </div>
         </div>
-        <div id="insightsBreakdown" class="space-y-4">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-    </section>
 
-  </main>
+        <!-- Entries List -->
+        <div id="journalList" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== VIEW 5: INSIGHTS ==================== -->
+      <section id="view-insights" class="view-section hidden animate-fade-in space-y-8">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-emeraldDeep dark:text-stone-100">
+            Gentle Insights
+          </h2>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
+            A quiet overview of your consistency, learning progress, and balance across the 10 virtues.
+          </p>
+        </div>
+
+        <!-- Summary Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Total Reflections</p>
+            <p id="statTotal" class="font-serif text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-2">0</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Recorded check-ins</p>
+          </div>
+
+          <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Current Streak</p>
+            <p id="statStreak" class="font-serif text-4xl font-semibold text-goldMuted dark:text-goldSoft mt-2">0 <span class="text-lg font-sans font-normal text-stone-400">days</span></p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Consecutive days active</p>
+          </div>
+
+          <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Lessons Learned</p>
+            <p id="statLessons" class="font-serif text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-2">0 <span class="text-lg font-sans font-normal text-stone-400">/ 10</span></p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Completed in Learn tab</p>
+          </div>
+
+          <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Virtues Explored</p>
+            <p id="statExplored" class="font-serif text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-2">0 <span class="text-lg font-sans font-normal text-stone-400">/ 10</span></p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Reflected on at least once</p>
+          </div>
+        </div>
+
+        <!-- Balance Across the 10 Values -->
+        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-8 border border-stone-200/80 dark:border-nightBorder shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100">Balance Across the 10 Values</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">See which virtues you have nurtured and which ones invite your attention next.</p>
+            </div>
+          </div>
+          <div id="insightsBreakdown" class="space-y-4"></div>
+        </div>
+      </section>
+
+    </main>
+  </div> <!-- End #appShell -->
 
   <!-- Custom Delete Confirmation Modal -->
-  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-nightCard rounded-2xl max-w-sm w-full p-6 border border-stone-200 dark:border-nightBorder shadow-xl animate-fade-in">
       <h3 class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100">Delete Reflection?</h3>
       <p class="text-sm text-stone-600 dark:text-stone-300 mt-2 leading-relaxed">
@@ -435,225 +590,918 @@
     </div>
   </div>
 
-  <!-- Firebase & Application Logic -->
+  <!-- Application Logic (Local Accounts + Optional Firebase Cloud Sync) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. CORE DATA — THE 10 QURANIC MORAL VALUES
+    // 1. CORE DATA — THE 10 QURANIC MORAL VALUES (WITH LESSONS & QUIZZES)
     // =========================================================================
+    const ALIGNMENT_LEVELS = [
+      { value: 1, label: 'Struggled', short: '1' },
+      { value: 2, label: 'Trying', short: '2' },
+      { value: 3, label: 'Steady', short: '3' },
+      { value: 4, label: 'Mindful', short: '4' },
+      { value: 5, label: 'Exemplary', short: '5' }
+    ];
+
+    const CONTEXT_OPTIONS = [
+      'With Family',
+      'With Friends',
+      'Work / School',
+      'With Strangers',
+      'In Private',
+      'Online / Messages'
+    ];
+
     const MORAL_VALUES = [
       {
         id: 'adl',
         name: 'Justice',
         transliteration: 'Adl',
+        arabic: 'العَدْل',
         verse: 'Quran 4:135',
+        verseText: 'O you who believe, stand firmly for justice as witnesses for God, even if it be against yourselves, your parents, or close relatives.',
         description: 'Standing firmly for fairness even when it works against your own interests or those of your family.',
-        dailyPractice: 'Give full credit to others, avoid biased loyalty, and deal fairly with everyone you encounter.'
+        dailyPractice: 'Give full credit to others, avoid biased loyalty, and deal fairly with everyone you encounter.',
+        lessonSummary: 'In the Quran, justice (Adl) is not selective—it does not bend for friends, status, or personal convenience. True fairness means giving every person their due right, speaking truthfully about situations, and refusing to take unfair advantage even when you could get away with it.',
+        everydayExamples: [
+          'Giving a coworker or classmate full credit for an idea instead of letting praise land on you.',
+          'Listening to both sides of a family disagreement before forming an opinion.',
+          'Paying people fairly and on time, and honoring agreements without cutting corners.'
+        ],
+        pitfall: 'Defending someone solely because they are close to you, even when you know they were unfair.',
+        quranicWay: 'Upholding what is right with gentleness and firmness, regardless of personal ties.',
+        quiz: {
+          scenario: 'A close friend in your group project did very little work, but asks you to tell the teacher everyone contributed equally so they get an A. What reflects Adl?',
+          options: [
+            { text: 'Lie to protect your friend so they do not get upset with you.', isBest: false, feedback: 'Covering up unfairness out of loyalty goes against Quran 4:135, which asks us to uphold justice even with those close to us.' },
+            { text: 'Speak honestly and privately with your friend first, and give an accurate account of who did what.', isBest: true, feedback: 'Well done! Adl balances honesty and fairness without being cruel—addressing your friend directly and staying truthful.' },
+            { text: 'Publicly embarrass your friend in front of the whole class.', isBest: false, feedback: 'Justice in Islam is paired with mercy and dignity; humiliating someone goes beyond fairness.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Gave someone fair credit or recognition',
+            'Listened to both sides before judging',
+            'Kept a commitment or paid someone fairly',
+            'Spoke up gently for what was right'
+          ],
+          testedOptions: [
+            'Felt tempted to take sides out of bias',
+            'Cut a small corner when no one was watching',
+            'Judged someone too quickly without full context',
+            'No major slip today — stayed mindful'
+          ],
+          intentionOptions: [
+            'Pause and verify facts before forming an opinion',
+            'Give explicit credit to someone who helped me',
+            'Be completely fair in how I split time or tasks',
+            'Treat someone I disagree with fairly and respectfully'
+          ]
+        }
       },
       {
         id: 'rahmah',
         name: 'Mercy & Compassion',
         transliteration: 'Rahmah',
-        verse: 'Opening of nearly every chapter',
+        arabic: 'الرَّحْمَة',
+        verse: 'Quran 21:107',
+        verseText: 'And We have not sent you except as a mercy to all the worlds.',
         description: 'Treating all people and living creatures with gentleness, warmth, and empathy.',
-        dailyPractice: 'Assume others are having a hard day and respond gently instead of snapping.'
+        dailyPractice: 'Assume others are having a hard day and respond gently instead of snapping.',
+        lessonSummary: 'Nearly every chapter of the Quran begins by invoking God’s mercy. Rahmah is an active warmth of the heart that softens how we speak, judge, and respond—especially toward those who are struggling, younger, elderly, or making mistakes.',
+        everydayExamples: [
+          'Responding calmly to a stressed cashier or tired family member instead of snapping back.',
+          'Checking in on someone who seems quiet or overwhelmed.',
+          'Showing care for animals and the environment around you.'
+        ],
+        pitfall: 'Assuming the worst motive whenever someone makes a mistake or inconveniences you.',
+        quranicWay: 'Making excuses for others and choosing a gentle word that eases their burden.',
+        quiz: {
+          scenario: 'A barista gets your order completely wrong during a busy morning rush and looks visibly stressed. What best reflects Rahmah?',
+          options: [
+            { text: 'Politely mention the mix-up with a smile and tell them there is no rush.', isBest: true, feedback: 'Beautiful choice! Rahmah means softening your tone when someone else is clearly under pressure.' },
+            { text: 'Sigh loudly and complain to the manager so you get a free drink.', isBest: false, feedback: 'Escalating a minor mistake adds hardship to someone who is already overwhelmed.' },
+            { text: 'Leave an angry one-star review online without saying anything in person.', isBest: false, feedback: 'Harming someone’s livelihood over a small human error lacks compassion.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Responded gently when someone made a mistake',
+            'Checked in on someone who was stressed or tired',
+            'Showed patience and warmth toward family',
+            'Was kinder to myself about a personal shortcoming'
+          ],
+          testedOptions: [
+            'Snapped or spoke impatiently in the moment',
+            'Assumed the worst intention about someone',
+            'Ignored someone who needed a kind word',
+            'No major slip today — stayed compassionate'
+          ],
+          intentionOptions: [
+            'Offer a warm greeting or smile to service workers',
+            'Assume others are carrying unseen stress',
+            'Send a thoughtful message to check on someone',
+            'Soften my tone during tense conversations'
+          ]
+        }
       },
       {
         id: 'sidq',
         name: 'Truthfulness',
         transliteration: 'Sidq',
+        arabic: 'الصِّدْق',
         verse: 'Quran 9:119',
+        verseText: 'O you who believe, be mindful of God and be with those who are truthful.',
         description: 'Aligning outer words with inner reality, honesty, and sincere intention.',
-        dailyPractice: 'Cut out convenient white lies and resist exaggerating stories to impress others.'
+        dailyPractice: 'Cut out convenient white lies and resist exaggerating stories to impress others.',
+        lessonSummary: 'Sidq goes deeper than avoiding major lies—it means aligning your words, actions, and inner intentions. When you stop relying on small excuses or exaggerations, your conscience becomes lighter and people naturally trust your word.',
+        everydayExamples: [
+          'Saying "I left late, I am sorry" instead of inventing a traffic jam.',
+          'Telling a story accurately without stretching details to sound more impressive.',
+          'Being honest with yourself about your own habits and intentions.'
+        ],
+        pitfall: 'Using "harmless" white lies to avoid minor awkwardness or look better in front of others.',
+        quranicWay: 'Choosing simple, straightforward honesty even when it feels slightly uncomfortable.',
+        quiz: {
+          scenario: 'You overslept and arrived 15 minutes late to meet a friend. They ask what happened. What reflects Sidq?',
+          options: [
+            { text: 'Blame unexpected traffic so they do not think you were careless.', isBest: false, feedback: 'Convenient excuses slowly erode truthfulness. Small white lies are exactly what Sidq invites us to outgrow.' },
+            { text: 'Admit honestly that you overslept, apologize sincerely, and respect their time.', isBest: true, feedback: 'Spot on! Owning up simply and sincerely builds real trust and integrity.' },
+            { text: 'Change the subject quickly and pretend you were on time.', isBest: false, feedback: 'Dodging accountability misses the chance to practice honesty and respect.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Told the plain truth instead of making an excuse',
+            'Avoided exaggerating a story to impress others',
+            'Was honest with myself about a habit or feeling',
+            'Spoke sincerely without hidden motives'
+          ],
+          testedOptions: [
+            'Used a small white lie to avoid awkwardness',
+            'Exaggerated details in a conversation',
+            'Hid a mistake instead of owning up to it',
+            'No major slip today — stayed truthful'
+          ],
+          intentionOptions: [
+            'Own up directly if I am late or forget something',
+            'Tell stories accurately without embellishing',
+            'Say "I do not know" instead of pretending',
+            'Check my intention before sharing news or opinions'
+          ]
+        }
       },
       {
         id: 'amanah',
         name: 'Trustworthiness',
         transliteration: 'Amanah',
+        arabic: 'الأَمَانَة',
         verse: 'Quran 4:58',
+        verseText: 'Indeed, God commands you to render trusts to whom they are due.',
         description: 'Fulfilling trusts, guarding secrets, and honoring commitments with integrity.',
-        dailyPractice: 'Keep confidences, return borrowed items in good condition, and treat small promises seriously.'
+        dailyPractice: 'Keep confidences, return borrowed items in good condition, and treat small promises seriously.',
+        lessonSummary: 'Amanah means being someone others can safely rely on—with their secrets, their belongings, their time, and their responsibilities. Even your own time, body, and abilities are considered a trust.',
+        everydayExamples: [
+          'Never repeating something a friend shared with you in confidence.',
+          'Returning a borrowed book, charger, or car in the same or better condition.',
+          'Following through on small promises like "I will call you tonight."'
+        ],
+        pitfall: 'Treating casual promises lightly or sharing a friend’s private struggle as "just venting."',
+        quranicWay: 'Guarding every trust—big or small—as a sacred responsibility.',
+        quiz: {
+          scenario: 'A friend confides in you about a personal family struggle. Later, another mutual friend asks why they have been quiet lately. What reflects Amanah?',
+          options: [
+            { text: 'Share the details quietly and tell them "just do not tell anyone I told you."', isBest: false, feedback: 'Passing along a secret—even with a disclaimer—breaks the trust your friend placed in you.' },
+            { text: 'Protect their privacy by saying they have just been busy, and encourage your mutual friend to check in kindly.', isBest: true, feedback: 'Exactly right! Guarding someone’s confidence when it is tempting to talk is the essence of Amanah.' },
+            { text: 'Hint at the problem so they can guess it on their own.', isBest: false, feedback: 'Hinting still exposes private matters that were entrusted to you.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Kept a secret or private matter completely confidential',
+            'Followed through on a promise I made',
+            'Cared well for borrowed items or shared spaces',
+            'Did my responsibilities thoroughly without shortcuts'
+          ],
+          testedOptions: [
+            'Forgot or delayed a commitment I made',
+            'Felt tempted to gossip or share private info',
+            'Rushed through a responsibility entrusted to me',
+            'No major slip today — honored my trusts'
+          ],
+          intentionOptions: [
+            'Follow through on one pending promise tomorrow',
+            'Only make commitments I truly intend to keep',
+            'Guard others’ privacy in every conversation',
+            'Return or tidy something entrusted to me'
+          ]
+        }
       },
       {
         id: 'sabr',
         name: 'Patience & Perseverance',
         transliteration: 'Sabr',
+        arabic: 'الصَّبْر',
         verse: 'Quran 2:153',
+        verseText: 'O you who believe, seek help through patience and prayer. Indeed, God is with the patient.',
         description: 'Staying steady during hardship, resisting impulsive reactions, and persisting in good habits.',
-        dailyPractice: 'Pause before replying to frustrating messages so you respond with composure.'
+        dailyPractice: 'Pause before replying to frustrating messages so you respond with composure.',
+        lessonSummary: 'Sabr is not passive weakness—it is active inner steadiness. It has three dimensions: staying composed during sudden difficulty, holding yourself back from impulsive reactions, and staying consistent in good habits even when motivation dips.',
+        everydayExamples: [
+          'Waiting ten minutes before replying to an irritating text message.',
+          'Staying calm in heavy traffic or long lines instead of fuming.',
+          'Sticking to a healthy or spiritual routine even on tired days.'
+        ],
+        pitfall: 'Reacting instantly out of frustration and regretting your words five minutes later.',
+        quranicWay: 'Creating a calm pause between what happens to you and how you choose to respond.',
+        quiz: {
+          scenario: 'You receive a passive-aggressive text message from someone that immediately makes your blood boil. What reflects Sabr?',
+          options: [
+            { text: 'Fire back a sharp reply right away so they know they cannot talk to you like that.', isBest: false, feedback: 'Impulsive replies usually escalate conflict and leave us with regret.' },
+            { text: 'Put your phone down, take a breath, and wait until you are calm before crafting a measured response.', isBest: true, feedback: 'Great! True patience shows at the first moment of shock—pausing gives composure room to lead.' },
+            { text: 'Screenshot the message and send it to a group chat to vent.', isBest: false, feedback: 'Spreading frustration to others fuels anger instead of cultivating inner steadiness.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Paused before reacting to something frustrating',
+            'Stayed calm during a delay or inconvenience',
+            'Kept up a good habit even when I felt tired',
+            'Resisted an unhealthy impulse or distraction'
+          ],
+          testedOptions: [
+            'Reacted too quickly out of irritation',
+            'Felt restless or complained about a minor delay',
+            'Gave in to an impulse I wanted to avoid',
+            'No major slip today — stayed steady'
+          ],
+          intentionOptions: [
+            'Wait 10 seconds before replying when irritated',
+            'Handle delays tomorrow with quiet composure',
+            'Stay consistent with one small daily habit',
+            'Take a deep breath when plans unexpectedly change'
+          ]
+        }
       },
       {
         id: 'shukr',
         name: 'Gratitude',
         transliteration: 'Shukr',
+        arabic: 'الشُّكْر',
         verse: 'Quran 14:7',
+        verseText: 'If you are grateful, I will surely increase you in favor.',
         description: 'Recognizing blessings inwardly and using what you have been given responsibly.',
-        dailyPractice: 'Name three specific things that went well today and thank people for routine efforts.'
+        dailyPractice: 'Name three specific things that went well today and thank people for routine efforts.',
+        lessonSummary: 'Shukr has three parts: recognizing blessings in your heart, expressing thanks with your tongue (both to God and to people), and using your blessings—health, wealth, time, knowledge—in ways that do good.',
+        everydayExamples: [
+          'Explicitly thanking a parent, partner, or coworker for something they do routinely.',
+          'Pausing to appreciate clean water, health, or a quiet evening instead of scrolling past it.',
+          'Taking care of your belongings and avoiding waste.'
+        ],
+        pitfall: 'Focusing only on what is missing while overlooking dozens of everyday blessings.',
+        quranicWay: 'Noticing small gifts daily and expressing genuine appreciation to God and people.',
+        quiz: {
+          scenario: 'Your day had one annoying setback, even though your health, meals, family, and work otherwise went smoothly. What reflects Shukr?',
+          options: [
+            { text: 'Spend the evening replaying the one setback and complaining about how terrible the day was.', isBest: false, feedback: 'Fixating on one frustration hides the many quiet blessings that carried you through the day.' },
+            { text: 'Acknowledge the frustration honestly, then intentionally name three things that went well today.', isBest: true, feedback: 'Wonderful! Shukr does not mean denying hardship—it means refusing to let one cloud hide the whole sky.' },
+            { text: 'Compare your life to people online who seem to have it better.', isBest: false, feedback: 'Comparison steals gratitude; Shukr grows when we notice what is already in our hands.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Thanked someone for an effort I usually take for granted',
+            'Paused to appreciate a quiet everyday blessing',
+            'Used my time, food, or resources without waste',
+            'Chose gratitude instead of comparing myself to others'
+          ],
+          testedOptions: [
+            'Complained more than I appreciated today',
+            'Got caught up comparing my life to others',
+            'Took a person or blessing for granted',
+            'No major slip today — felt genuinely grateful'
+          ],
+          intentionOptions: [
+            'Thank one person specifically for their daily effort',
+            'Name three blessings before going to sleep',
+            'Avoid unnecessary complaining for the whole day',
+            'Pause and say Alhamdulillah for one small moment'
+          ]
+        }
       },
       {
         id: 'infaq',
         name: 'Generosity',
         transliteration: 'Infaq & Sadaqah',
+        arabic: 'الإنْفَاق',
         verse: 'Quran 2:274',
+        verseText: 'Those who spend their wealth by night and by day, secretly and publicly, will have their reward with their Lord.',
         description: 'Sharing wealth, time, and attention quietly without expecting praise or recognition.',
-        dailyPractice: 'Offer practical help, charity, or undivided attention without mentioning it afterward.'
+        dailyPractice: 'Offer practical help, charity, or undivided attention without mentioning it afterward.',
+        lessonSummary: 'Generosity in the Quran is not limited to money. Giving your undivided attention, sharing knowledge, offering a ride, or helping quietly without expecting a favor back purifies the heart from selfishness and strengthens community.',
+        everydayExamples: [
+          'Giving a small amount in charity quietly without telling anyone.',
+          'Offering someone your full, phone-free attention when they need to talk.',
+          'Bringing a meal, coffee, or practical help to someone who is busy.'
+        ],
+        pitfall: 'Keeping a mental scoreboard of favors or only giving when others will notice.',
+        quranicWay: 'Giving freely—of wealth, time, or kindness—for sincerity alone.',
+        quiz: {
+          scenario: 'You help cover lunch for a classmate who forgot their wallet. Later that week, you are chatting with mutual friends. What reflects Infaq?',
+          options: [
+            { text: 'Casually bring up how you paid for their lunch so people see you as generous.', isBest: false, feedback: 'Mentioning charity for praise or reminding the recipient diminishes its sincerity.' },
+            { text: 'Keep it completely private and never bring it up or expect anything in return.', isBest: true, feedback: 'Yes! Quiet generosity protects the other person’s dignity and keeps your intention pure.' },
+            { text: 'Ask them to pay you back with interest next time.', isBest: false, feedback: 'Generosity is about easing someone’s burden, not turning kindness into a transaction.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Gave charity or helped someone quietly',
+            'Shared my time or undivided attention generously',
+            'Offered practical help without expecting anything back',
+            'Shared knowledge, food, or resources freely'
+          ],
+          testedOptions: [
+            'Held back from helping when I easily could have',
+            'Wanted recognition or praise for a good deed',
+            'Was distracted on my phone when someone needed me',
+            'No major slip today — gave sincerely'
+          ],
+          intentionOptions: [
+            'Do one quiet act of generosity without telling anyone',
+            'Give someone 15 minutes of phone-free attention',
+            'Set aside a small amount for charity this week',
+            'Offer help proactively before being asked'
+          ]
+        }
       },
       {
         id: 'tawadu',
         name: 'Humility',
         transliteration: 'Tawadu',
+        arabic: 'التَّوَاضُع',
         verse: 'Quran 25:63',
+        verseText: 'The servants of the Most Merciful are those who walk upon the earth gently, and when the ignorant address them harshly, they say words of peace.',
         description: 'Walking gently upon the earth and responding with peace even when provoked.',
-        dailyPractice: 'Treat everyone with equal warmth and admit mistakes without excuses.'
+        dailyPractice: 'Treat everyone with equal warmth and admit mistakes without excuses.',
+        lessonSummary: 'Humility is not thinking less of yourself; it is thinking of yourself less. A humble person treats a janitor and a CEO with the exact same respect, welcomes correction gracefully, and never feels the need to look down on anyone.',
+        everydayExamples: [
+          'Admitting "I was wrong about that" cleanly without making excuses.',
+          'Greeting and thanking janitors, drivers, and waiters warmly.',
+          'Listening genuinely to advice from someone younger or less experienced.'
+        ],
+        pitfall: 'Getting defensive when corrected or treating people differently based on status.',
+        quranicWay: 'Walking gently, staying teachable, and honoring the dignity of every human being.',
+        quiz: {
+          scenario: 'During a meeting or class, someone politely points out a mistake in something you just said. What reflects Tawadu?',
+          options: [
+            { text: 'Thank them for catching it and correct the point calmly.', isBest: true, feedback: 'Excellent! Welcoming truth over ego is one of the clearest signs of real humility.' },
+            { text: 'Argue defensively and try to prove you were technically right.', isBest: false, feedback: 'Defending ego over truth makes it harder to grow and strains relationships.' },
+            { text: 'Stay silent now, then look for a mistake in their work later to get even.', isBest: false, feedback: 'Holding onto bruised pride turns learning into a rivalry.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Admitted a mistake or said "I do not know" without excuses',
+            'Treated service workers or juniors with genuine warmth',
+            'Listened openly to feedback without getting defensive',
+            'Walked away from an ego-driven argument peacefully'
+          ],
+          testedOptions: [
+            'Got defensive when someone corrected me',
+            'Felt prideful or looked down on someone',
+            'Talked over someone instead of listening',
+            'No major slip today — stayed grounded'
+          ],
+          intentionOptions: [
+            'Greet everyone I pass with equal warmth',
+            'Accept correction tomorrow with a simple "Thank you"',
+            'Listen more than I speak in one conversation',
+            'Do a humble chore without expecting thanks'
+          ]
+        }
       },
       {
         id: 'afw',
         name: 'Forgiveness & Restraining Anger',
         transliteration: 'Afw',
+        arabic: 'العَفْو',
         verse: 'Quran 3:134',
+        verseText: 'Those who restrain anger and who pardon the people—and God loves the doers of good.',
         description: 'Controlling your temper and pardoning others even when you have the right to retaliate.',
-        dailyPractice: 'Let go of one minor grudge and address wrongs to resolve, not to punish.'
+        dailyPractice: 'Let go of one minor grudge and address wrongs to resolve, not to punish.',
+        lessonSummary: 'Afw means letting go of the desire to get even. Forgiveness does not mean ignoring healthy boundaries—it means releasing bitterness from your own heart and choosing reconciliation over retaliation whenever possible.',
+        everydayExamples: [
+          'Stopping yourself from replaying an old argument in your head.',
+          'Addressing a hurt calmly to heal the relationship rather than to score points.',
+          'Pardoning a sincere apology instead of holding it over someone’s head.'
+        ],
+        pitfall: 'Holding onto minor grudges or bringing up past mistakes during every new disagreement.',
+        quranicWay: 'Restraining anger in the heat of the moment and pardoning with grace.',
+        quiz: {
+          scenario: 'Someone who made a thoughtless remark to you last week sincerely apologizes today. What reflects Afw?',
+          options: [
+            { text: 'Accept their apology, let the grudge go, and move forward without bringing it back up.', isBest: true, feedback: 'Well done! Afw literally means wiping the slate clean—freeing both of you from lingering resentment.' },
+            { text: 'Say "it is fine" but continue giving them the cold shoulder for a few more days.', isBest: false, feedback: 'Passive punishment keeps anger alive even after someone tries to make amends.' },
+            { text: 'Remind them of three other times they annoyed you in the past.', isBest: false, feedback: 'Piling up old grievances turns an apology into a battleground.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Restrained my temper when I felt provoked',
+            'Let go of a minor grudge instead of replaying it',
+            'Accepted an apology with grace',
+            'Addressed a disagreement to resolve it, not to punish'
+          ],
+          testedOptions: [
+            'Lost my temper or raised my voice',
+            'Kept replaying an old frustration in my mind',
+            'Held onto resentment toward someone',
+            'No major slip today — kept my heart clear'
+          ],
+          intentionOptions: [
+            'Drop one minor grudge I have been carrying',
+            'Lower my voice if a conversation gets tense',
+            'Make du’a for someone who frustrated me',
+            'Focus on solutions rather than blame'
+          ]
+        }
       },
       {
         id: 'ihsan',
         name: 'Excellence & Kindness',
         transliteration: 'Ihsan',
+        arabic: 'الإِحْسَان',
         verse: 'Quran 16:90',
+        verseText: 'Indeed, God commands justice and excellence (Ihsan), and giving to relatives.',
         description: 'Going beyond bare obligations to act with care, beauty, and sincerity.',
-        dailyPractice: 'Do one unasked-for act of care each day, even when no one will notice.'
+        dailyPractice: 'Do one unasked-for act of care each day, even when no one will notice.',
+        lessonSummary: 'If justice (Adl) is giving people what they are owed, Ihsan is going one step further with beauty, sincerity, and excellence—doing your work thoughtfully and caring for others even when no one is inspecting or keeping score.',
+        everydayExamples: [
+          'Leaving a shared kitchen, desk, or room cleaner than you found it.',
+          'Doing a task with care and craftsmanship even when nobody will inspect the details.',
+          'Going out of your way to help a parent, neighbor, or elderly relative.'
+        ],
+        pitfall: 'Doing the bare minimum just to get by when nobody is watching.',
+        quranicWay: 'Bringing care, sincerity, and beauty into ordinary daily actions.',
+        quiz: {
+          scenario: 'You finish using a shared kitchen or study space and notice a small mess left by someone else earlier. Nobody is around. What reflects Ihsan?',
+          options: [
+            { text: 'Clean only your own cup and leave the rest since it was not your mess.', isBest: false, feedback: 'Cleaning only your own item is fair (Adl), but Ihsan invites us to leave places better than we found them.' },
+            { text: 'Take 30 seconds to wipe the counter and leave the space clean for the next person.', isBest: true, feedback: 'Beautiful! Doing an unasked-for act of care when no one is watching is the heart of Ihsan.' },
+            { text: 'Take a photo of the mess and post a sarcastic note about it.', isBest: false, feedback: 'Shaming others creates tension instead of spreading care and beauty.' }
+          ]
+        },
+        reflectQuestions: {
+          livedUpOptions: [
+            'Left a shared space cleaner than I found it',
+            'Did a task thoroughly even when no one was inspecting',
+            'Did an unasked-for act of kindness for family or neighbors',
+            'Brought sincerity and care into a routine duty'
+          ],
+          testedOptions: [
+            'Did the bare minimum when I could have done better',
+            'Rushed through a task without care',
+            'Passed up an easy chance to help someone',
+            'No major slip today — aimed for excellence'
+          ],
+          intentionOptions: [
+            'Leave one shared space noticeably tidier tomorrow',
+            'Do one unasked-for favor for someone at home',
+            'Give my full focus and craft to one important task',
+            'Check on an elderly relative or neighbor'
+          ]
+        }
       }
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE
+    // 2. APPLICATION STATE & STORAGE CONFIG
     // =========================================================================
+    // Optional: Paste your own Firebase web app config object here to sync accounts across devices
+    const CUSTOM_FIREBASE_CONFIG = null;
+
+    const LOCAL_USERS_KEY = 'muhasabah_local_users_v1';
+    const LOCAL_SESSION_KEY = 'muhasabah_active_session_v1';
+
     let db = null;
     let auth = null;
-    let currentUser = null;
-    let appId = typeof __app_id !== 'undefined' ? __app_id : 'muhasabah-default';
-    let isFirebaseReady = false;
+    let useFirebase = false;
+    let currentUser = null; // { uid, email, displayName, isGuest }
+    let authMode = 'signin'; // 'signin' | 'signup'
+    let unsubscribeReflections = null;
+    let unsubscribePrefs = null;
 
-    let reflections = []; // Array of reflection objects
+    // User Data
+    let reflections = [];
     let weeklyFocusId = 'adl';
     let nightMode = false;
-    let selectedValueIds = ['adl']; // Selected values in the Reflect form
-    let editingEntryId = null;
-    let pendingDeleteId = null;
-    let expandedEntryIds = new Set();
+    let completedLessons = [];
 
-    // 2-Minute Timer State
+    // Check-In Form State
+    let selectedValueId = 'adl';
+    let selectedAlignment = 3;
+    let selectedContexts = new Set();
+    let selectedLivedUp = '';
+    let selectedTested = '';
+    let selectedIntention = '';
+    let editingEntryId = null;
+
+    // Learn & Journal UI State
+    let activeLearnValueId = 'adl';
+    let quizAnswers = {}; // { [valueId]: selectedIndex }
+    let expandedEntryIds = new Set();
+    let pendingDeleteId = null;
+
+    // 2-Minute Quiet Timer State
     const TIMER_TOTAL_SECONDS = 120;
     let timerRemaining = TIMER_TOTAL_SECONDS;
-    let timerInterval = null;
     let timerRunning = false;
+    let timerInterval = null;
 
     // =========================================================================
-    // 3. FIREBASE INITIALIZATION & AUTHENTICATION (STRICT RULES)
+    // 3. LOCAL STORAGE & FIREBASE SYNC ENGINE
     // =========================================================================
-    async function initFirebase() {
-      const syncText = document.getElementById('syncText');
+    function getLocalUsers() {
       try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          throw new Error('Firebase config not provided in this environment.');
-        }
-
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        // RULE 3: Authenticate FIRST and await before any Firestore queries
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        currentUser = auth.currentUser;
-        if (!currentUser) throw new Error('Authentication failed.');
-
-        isFirebaseReady = true;
-        if (syncText) syncText.textContent = 'Synced';
-        subscribeToUserData();
-      } catch (err) {
-        console.warn('Running in local session mode:', err.message);
-        isFirebaseReady = false;
-        if (syncText) syncText.textContent = 'Session Mode';
+        return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '{}');
+      } catch (e) {
+        return {};
       }
     }
 
-    function subscribeToUserData() {
-      if (!currentUser || !db) return;
-      const userId = currentUser.uid;
+    function saveLocalUsers(usersObj) {
+      try {
+        localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(usersObj));
+      } catch (e) {
+        console.error('Could not save local users', e);
+      }
+    }
 
-      // RULE 1: Strict private user paths
-      const prefsRef = doc(db, 'artifacts', appId, 'users', userId, 'preferences', 'settings');
-      const reflectionsCol = collection(db, 'artifacts', appId, 'users', userId, 'reflections');
+    function getUserDataKey(uid) {
+      return `muhasabah_data_${uid}`;
+    }
 
-      // Listen to preferences
-      onSnapshot(
-        prefsRef,
-        (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            if (data.weeklyFocusId && MORAL_VALUES.some(v => v.id === data.weeklyFocusId)) {
-              weeklyFocusId = data.weeklyFocusId;
-              if (!editingEntryId && selectedValueIds.length <= 1) {
-                selectedValueIds = [weeklyFocusId];
+    function loadLocalUserData(uid) {
+      try {
+        const raw = localStorage.getItem(getUserDataKey(uid));
+        if (!raw) {
+          return {
+            reflections: [],
+            weeklyFocusId: 'adl',
+            nightMode: false,
+            completedLessons: []
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          reflections: Array.isArray(parsed.reflections) ? parsed.reflections : [],
+          weeklyFocusId: parsed.weeklyFocusId || 'adl',
+          nightMode: Boolean(parsed.nightMode),
+          completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : []
+        };
+      } catch (e) {
+        return { reflections: [], weeklyFocusId: 'adl', nightMode: false, completedLessons: [] };
+      }
+    }
+
+    function saveLocalUserData() {
+      if (!currentUser) return;
+      try {
+        const payload = {
+          reflections,
+          weeklyFocusId,
+          nightMode,
+          completedLessons
+        };
+        localStorage.setItem(getUserDataKey(currentUser.uid), JSON.stringify(payload));
+        updateSyncStatus('Saved locally', true);
+      } catch (e) {
+        console.error('Failed to save to localStorage', e);
+        updateSyncStatus('Storage error', false);
+      }
+    }
+
+    function updateSyncStatus(text, isHealthy) {
+      const textEl = document.getElementById('syncText');
+      const dotEl = document.getElementById('syncDot');
+      if (textEl) textEl.textContent = text;
+      if (dotEl) {
+        dotEl.className = `w-2 h-2 rounded-full ${isHealthy ? 'bg-emerald-600/80' : 'bg-amber-500'}`;
+      }
+    }
+
+    function initStorageAndAuth() {
+      // Check if user provided custom Firebase keys
+      if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey) {
+        try {
+          const app = initializeApp(CUSTOM_FIREBASE_CONFIG);
+          auth = getAuth(app);
+          db = getFirestore(app);
+          useFirebase = true;
+          onAuthStateChanged(auth, (user) => {
+            if (user) {
+              const profile = {
+                uid: user.uid,
+                email: user.email || '',
+                displayName: user.displayName || (user.email ? user.email.split('@')[0] : 'Member'),
+                isGuest: false
+              };
+              enterAppWithUser(profile);
+              subscribeFirebaseUserData(user.uid);
+            } else {
+              // Check if user chose Guest Mode
+              const savedSession = getSavedSession();
+              if (savedSession && savedSession.isGuest) {
+                enterAppWithUser(savedSession);
+              } else {
+                showAuthScreen();
               }
             }
-            if (typeof data.nightMode === 'boolean') {
-              applyNightMode(data.nightMode);
-            }
-            renderAll();
-          }
-        },
-        (error) => {
-          console.error('Preferences listener error:', error);
+          });
+          return;
+        } catch (err) {
+          console.warn('Firebase init failed, using local storage:', err);
+          useFirebase = false;
         }
-      );
+      }
 
-      // RULE 2: Simple collection query, sort in JS memory
-      onSnapshot(
-        reflectionsCol,
-        (snapshot) => {
-          const loaded = [];
-          snapshot.forEach((docSnap) => {
-            loaded.push({ id: docSnap.id, ...docSnap.data() });
-          });
-          // Sort newest date first, then newest createdAt
-          loaded.sort((a, b) => {
-            if (b.date !== a.date) return (b.date || '').localeCompare(a.date || '');
-            return (b.createdAt || 0) - (a.createdAt || 0);
-          });
-          reflections = loaded;
-          renderAll();
-        },
-        (error) => {
-          console.error('Reflections listener error:', error);
+      // Default: Zero-setup local accounts & Guest Mode
+      const savedSession = getSavedSession();
+      if (savedSession && savedSession.uid) {
+        enterAppWithUser(savedSession);
+      } else {
+        showAuthScreen();
+      }
+    }
+
+    function getSavedSession() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSession(profile) {
+      try {
+        if (profile) {
+          localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(profile));
+        } else {
+          localStorage.removeItem(LOCAL_SESSION_KEY);
         }
-      );
+      } catch (e) {
+        console.error('Session save error', e);
+      }
+    }
+
+    function subscribeFirebaseUserData(uid) {
+      if (unsubscribeReflections) unsubscribeReflections();
+      if (unsubscribePrefs) unsubscribePrefs();
+
+      const prefsRef = doc(db, 'users', uid, 'settings', 'preferences');
+      unsubscribePrefs = onSnapshot(prefsRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          weeklyFocusId = data.weeklyFocusId || 'adl';
+          completedLessons = Array.isArray(data.completedLessons) ? data.completedLessons : [];
+          applyNightMode(Boolean(data.nightMode));
+          selectedValueId = weeklyFocusId;
+          renderAll();
+        }
+      });
+
+      const entriesCol = collection(db, 'users', uid, 'reflections');
+      unsubscribeReflections = onSnapshot(entriesCol, (snap) => {
+        reflections = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+        updateSyncStatus('Cloud synced', true);
+        renderAll();
+      });
     }
 
     async function savePreferences() {
-      if (!isFirebaseReady || !currentUser || !db) return;
-      try {
-        const prefsRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'preferences', 'settings');
-        await setDoc(prefsRef, {
-          weeklyFocusId,
-          nightMode,
-          updatedAt: Date.now()
-        }, { merge: true });
-      } catch (err) {
-        console.error('Error saving preferences:', err);
+      if (!currentUser) return;
+      if (useFirebase && !currentUser.isGuest && db) {
+        try {
+          const prefsRef = doc(db, 'users', currentUser.uid, 'settings', 'preferences');
+          await setDoc(prefsRef, {
+            weeklyFocusId,
+            nightMode,
+            completedLessons
+          }, { merge: true });
+          updateSyncStatus('Cloud synced', true);
+        } catch (err) {
+          console.error('Cloud pref save failed:', err);
+        }
+      } else {
+        saveLocalUserData();
       }
     }
 
     // =========================================================================
-    // 4. UI HELPERS & NAVIGATION
+    // 4. AUTHENTICATION UI & HANDLERS
+    // =========================================================================
+    function showAuthScreen() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      clearAuthError();
+    }
+
+    function enterAppWithUser(profile) {
+      currentUser = profile;
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+
+      // Update header user pill
+      const nameEl = document.getElementById('userDisplayName');
+      const avatarEl = document.getElementById('userAvatar');
+      const actionBtn = document.getElementById('authActionBtn');
+
+      const display = profile.displayName || 'Guest';
+      if (nameEl) nameEl.textContent = display;
+      if (avatarEl) avatarEl.textContent = display.charAt(0).toUpperCase();
+      if (actionBtn) actionBtn.textContent = profile.isGuest ? 'Sign In' : 'Sign Out';
+
+      // Load local data if not using Firebase cloud
+      if (!useFirebase || profile.isGuest) {
+        const data = loadLocalUserData(profile.uid);
+        reflections = data.reflections;
+        weeklyFocusId = data.weeklyFocusId;
+        completedLessons = data.completedLessons;
+        applyNightMode(data.nightMode);
+        selectedValueId = weeklyFocusId;
+        updateSyncStatus(profile.isGuest ? 'Guest (Local)' : 'Account (Local)', true);
+      }
+
+      renderAll();
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authError');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function clearAuthError() {
+      const box = document.getElementById('authError');
+      if (!box) return;
+      box.textContent = '';
+      box.classList.add('hidden');
+    }
+
+    window.setAuthMode = function(mode) {
+      authMode = mode;
+      clearAuthError();
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabSignUp = document.getElementById('tabSignUp');
+      const nameField = document.getElementById('authNameField');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const passwordInput = document.getElementById('authPassword');
+
+      if (mode === 'signup') {
+        tabSignUp.classList.add('bg-emeraldDeep', 'text-white', 'shadow-sm');
+        tabSignUp.classList.remove('text-stone-600', 'dark:text-stone-300');
+        tabSignIn.classList.remove('bg-emeraldDeep', 'text-white', 'shadow-sm');
+        tabSignIn.classList.add('text-stone-600', 'dark:text-stone-300');
+        nameField.classList.remove('hidden');
+        submitBtn.textContent = 'Create Account';
+        passwordInput.setAttribute('autocomplete', 'new-password');
+      } else {
+        tabSignIn.classList.add('bg-emeraldDeep', 'text-white', 'shadow-sm');
+        tabSignIn.classList.remove('text-stone-600', 'dark:text-stone-300');
+        tabSignUp.classList.remove('bg-emeraldDeep', 'text-white', 'shadow-sm');
+        tabSignUp.classList.add('text-stone-600', 'dark:text-stone-300');
+        nameField.classList.add('hidden');
+        submitBtn.textContent = 'Sign In';
+        passwordInput.setAttribute('autocomplete', 'current-password');
+      }
+    };
+
+    window.handleAuthSubmit = async function(event) {
+      event.preventDefault();
+      clearAuthError();
+
+      const email = (document.getElementById('authEmail').value || '').trim().toLowerCase();
+      const password = document.getElementById('authPassword').value || '';
+      const displayName = (document.getElementById('authName').value || '').trim();
+
+      if (!email || password.length < 6) {
+        showAuthError('Please enter a valid email and a password of at least 6 characters.');
+        return;
+      }
+
+      // Firebase Auth path (if configured)
+      if (useFirebase && auth) {
+        try {
+          if (authMode === 'signup') {
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            const finalName = displayName || email.split('@')[0];
+            await updateProfile(cred.user, { displayName: finalName });
+            showToast(`Welcome, ${finalName}!`);
+          } else {
+            await signInWithEmailAndPassword(auth, email, password);
+            showToast('Signed in successfully.');
+          }
+          document.getElementById('authForm').reset();
+        } catch (err) {
+          showAuthError(err.message || 'Authentication failed. Please check your credentials.');
+        }
+        return;
+      }
+
+      // Local Account path (works immediately on GitHub Pages)
+      const users = getLocalUsers();
+      const encodedPass = btoa(unescape(encodeURIComponent(password)));
+
+      if (authMode === 'signup') {
+        if (users[email]) {
+          showAuthError('An account with this email already exists on this browser. Please sign in instead.');
+          return;
+        }
+        const finalName = displayName || email.split('@')[0];
+        const newUser = {
+          uid: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          email,
+          displayName: finalName,
+          passwordHash: encodedPass
+        };
+        users[email] = newUser;
+        saveLocalUsers(users);
+
+        const session = { uid: newUser.uid, email: newUser.email, displayName: newUser.displayName, isGuest: false };
+        saveSession(session);
+        document.getElementById('authForm').reset();
+        enterAppWithUser(session);
+        showToast(`Account created! Welcome, ${finalName}.`);
+      } else {
+        const existing = users[email];
+        if (!existing || existing.passwordHash !== encodedPass) {
+          showAuthError('Invalid email or password. If you are new here, switch to Create Account.');
+          return;
+        }
+        const session = { uid: existing.uid, email: existing.email, displayName: existing.displayName, isGuest: false };
+        saveSession(session);
+        document.getElementById('authForm').reset();
+        enterAppWithUser(session);
+        showToast(`Welcome back, ${existing.displayName}.`);
+      }
+    };
+
+    window.enterGuestMode = function() {
+      const guestProfile = {
+        uid: 'guest_local_user',
+        email: '',
+        displayName: 'Guest',
+        isGuest: true
+      };
+      saveSession(guestProfile);
+      enterAppWithUser(guestProfile);
+      showToast('Continuing in local Guest Mode.');
+    };
+
+    window.handleHeaderAuthAction = async function() {
+      if (unsubscribeReflections) unsubscribeReflections();
+      if (unsubscribePrefs) unsubscribePrefs();
+
+      if (useFirebase && auth && currentUser && !currentUser.isGuest) {
+        try {
+          await signOut(auth);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      saveSession(null);
+      currentUser = null;
+      reflections = [];
+      showAuthScreen();
+      showToast('Signed out.');
+    };
+
+    // =========================================================================
+    // 5. HELPER UTILITIES, NAVIGATION & NIGHT MODE
     // =========================================================================
     function getTodayISO() {
       const now = new Date();
@@ -661,11 +1509,12 @@
       return new Date(now - offset).toISOString().split('T')[0];
     }
 
-    function formatDisplayDate(isoDate) {
-      if (!isoDate) return '';
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dateObj = new Date(y, m - 1, d);
-      return dateObj.toLocaleDateString('en-US', {
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return dateStr;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString('en-US', {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
@@ -675,23 +1524,23 @@
 
     function escapeHtml(str) {
       if (!str) return '';
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+        .replace(/'/g, '&#39;');
     }
 
     let toastTimeout = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
       const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
       msgEl.textContent = message;
       toast.classList.remove('opacity-0', 'translate-y-3');
       toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
+      if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-3');
         toast.classList.remove('opacity-100', 'translate-y-0');
@@ -700,17 +1549,17 @@
 
     window.switchTab = function(tabName) {
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById(`view-${tabName}`);
+      const target = document.getElementById('view-' + tabName);
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === tabName;
+        const isActive = btn.getAttribute('data-tab') === tabName;
         if (isActive) {
-          btn.classList.add('bg-emeraldDeep', 'text-white', 'shadow-xs');
-          btn.classList.remove('text-stone-600', 'dark:text-stone-300', 'hover:text-emeraldDeep');
+          btn.classList.add('bg-emeraldDeep', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-stone-600', 'dark:text-stone-300', 'hover:text-emeraldDeep', 'dark:hover:text-goldSoft');
         } else {
-          btn.classList.remove('bg-emeraldDeep', 'text-white', 'shadow-xs');
-          btn.classList.add('text-stone-600', 'dark:text-stone-300', 'hover:text-emeraldDeep');
+          btn.classList.remove('bg-emeraldDeep', 'text-white', 'shadow-sm');
+          btn.classList.add('text-stone-600', 'dark:text-stone-300', 'hover:text-emeraldDeep', 'dark:hover:text-goldSoft');
         }
       });
 
@@ -719,18 +1568,17 @@
 
     function applyNightMode(isDark) {
       nightMode = isDark;
-      const html = document.documentElement;
-      const moon = document.getElementById('moonIcon');
-      const sun = document.getElementById('sunIcon');
-
-      if (nightMode) {
-        html.classList.add('dark');
-        moon.classList.add('hidden');
-        sun.classList.remove('hidden');
+      const htmlEl = document.documentElement;
+      const moonIcon = document.getElementById('moonIcon');
+      const sunIcon = document.getElementById('sunIcon');
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        if (moonIcon) moonIcon.classList.add('hidden');
+        if (sunIcon) sunIcon.classList.remove('hidden');
       } else {
-        html.classList.remove('dark');
-        moon.classList.remove('hidden');
-        sun.classList.add('hidden');
+        htmlEl.classList.remove('dark');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+        if (sunIcon) sunIcon.classList.add('hidden');
       }
     }
 
@@ -740,48 +1588,57 @@
     };
 
     // =========================================================================
-    // 5. 2-MINUTE QUIET REFLECTION TIMER
+    // 6. TWO-MINUTE QUIET REFLECTION TIMER
     // =========================================================================
     function updateTimerUI() {
       const mins = Math.floor(timerRemaining / 60);
       const secs = timerRemaining % 60;
-      document.getElementById('timerDisplay').textContent =
-        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-      const pct = (timerRemaining / TIMER_TOTAL_SECONDS) * 100;
-      document.getElementById('timerProgress').style.width = `${pct}%`;
-
-      const toggleBtn = document.getElementById('timerToggleBtn');
+      const display = document.getElementById('timerDisplay');
+      const progress = document.getElementById('timerProgress');
+      const btn = document.getElementById('timerToggleBtn');
       const badge = document.getElementById('timerStatusBadge');
 
-      if (timerRemaining === 0) {
-        toggleBtn.textContent = 'Start Again';
-        badge.textContent = 'Complete';
-      } else if (timerRunning) {
-        toggleBtn.textContent = 'Pause';
-        badge.textContent = 'Reflecting...';
-      } else {
-        toggleBtn.textContent = timerRemaining < TIMER_TOTAL_SECONDS ? 'Resume' : 'Start';
-        badge.textContent = '2 min pause';
+      if (display) {
+        display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      if (progress) {
+        progress.style.width = `${Math.max(0, (timerRemaining / TIMER_TOTAL_SECONDS) * 100)}%`;
+      }
+      if (btn) {
+        btn.textContent = timerRunning ? 'Pause' : (timerRemaining === 0 ? 'Restart' : 'Start');
+      }
+      if (badge) {
+        if (timerRemaining === 0) {
+          badge.textContent = 'Complete';
+        } else if (timerRunning) {
+          badge.textContent = 'Reflecting...';
+        } else {
+          badge.textContent = '2 min pause';
+        }
       }
     }
 
     window.toggleTimer = function() {
+      if (timerRemaining === 0) {
+        timerRemaining = TIMER_TOTAL_SECONDS;
+      }
       if (timerRunning) {
         clearInterval(timerInterval);
+        timerInterval = null;
         timerRunning = false;
       } else {
-        if (timerRemaining === 0) timerRemaining = TIMER_TOTAL_SECONDS;
         timerRunning = true;
         timerInterval = setInterval(() => {
           if (timerRemaining > 0) {
             timerRemaining--;
             updateTimerUI();
-          } else {
+          }
+          if (timerRemaining === 0) {
             clearInterval(timerInterval);
+            timerInterval = null;
             timerRunning = false;
             updateTimerUI();
-            showToast('Two minutes of quiet reflection complete.');
+            showToast('Quiet reflection pause complete.');
           }
         }, 1000);
       }
@@ -789,139 +1646,269 @@
     };
 
     window.resetTimer = function() {
-      clearInterval(timerInterval);
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
       timerRunning = false;
       timerRemaining = TIMER_TOTAL_SECONDS;
       updateTimerUI();
     };
 
     // =========================================================================
-    // 6. REFLECTION FORM & CRUD OPERATIONS
+    // 7. INTERACTIVE MULTIPLE-CHOICE REFLECTION CHECK-IN & CRUD
     // =========================================================================
-    function renderValueSelector() {
-      const container = document.getElementById('valueSelectorGrid');
-      container.innerHTML = MORAL_VALUES.map(v => {
-        const isSelected = selectedValueIds.includes(v.id);
+    function renderCheckInControls() {
+      const val = MORAL_VALUES.find(v => v.id === selectedValueId) || MORAL_VALUES[0];
+
+      // Update dynamic headings
+      const q1 = document.getElementById('qValueName1');
+      const q2 = document.getElementById('qValueName2');
+      if (q1) q1.textContent = val.name;
+      if (q2) q2.textContent = val.name;
+
+      // Step 1: Value Selector Pills
+      const valueGrid = document.getElementById('valueSelectorGrid');
+      if (valueGrid) {
+        valueGrid.innerHTML = MORAL_VALUES.map(v => {
+          const active = v.id === selectedValueId;
+          return `
+            <button type="button" onclick="selectValueForCheckIn('${v.id}')"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all ${
+                active
+                  ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-sm'
+                  : 'bg-parchment dark:bg-nightBg text-stone-700 dark:text-stone-300 border-stone-200 dark:border-nightBorder hover:border-goldSoft'
+              }">
+              ${v.name} <span class="opacity-70 italic ml-0.5">${v.transliteration}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Step 2: Alignment Scale (1-5)
+      const scaleGrid = document.getElementById('alignmentScaleGrid');
+      if (scaleGrid) {
+        scaleGrid.innerHTML = ALIGNMENT_LEVELS.map(level => {
+          const active = selectedAlignment === level.value;
+          return `
+            <button type="button" onclick="selectAlignment(${level.value})"
+              class="py-3 px-1.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center gap-0.5 ${
+                active
+                  ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-sm'
+                  : 'bg-parchment dark:bg-nightBg text-stone-700 dark:text-stone-300 border-stone-200 dark:border-nightBorder hover:border-goldSoft'
+              }">
+              <span class="font-serif text-xl font-semibold leading-none">${level.short}</span>
+              <span class="text-[10px] sm:text-xs font-medium opacity-90">${level.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Step 3: Context Chips (Multi-select)
+      const ctxGrid = document.getElementById('contextChipsGrid');
+      if (ctxGrid) {
+        ctxGrid.innerHTML = CONTEXT_OPTIONS.map(ctx => {
+          const active = selectedContexts.has(ctx);
+          return `
+            <button type="button" onclick="toggleContextChip('${escapeHtml(ctx)}')"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all ${
+                active
+                  ? 'bg-goldSoft/20 border-goldSoft text-emeraldDeep dark:text-goldSoft font-semibold'
+                  : 'bg-parchment dark:bg-nightBg text-stone-600 dark:text-stone-300 border-stone-200 dark:border-nightBorder hover:border-goldSoft/70'
+              }">
+              ${active ? '✓ ' : ''}${ctx}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Step 4: Multiple Choice — Lived Up
+      renderMCGrid('mcLivedUpGrid', val.reflectQuestions.livedUpOptions, selectedLivedUp, 'livedUp');
+
+      // Step 5: Multiple Choice — Tested
+      renderMCGrid('mcTestedGrid', val.reflectQuestions.testedOptions, selectedTested, 'tested');
+
+      // Step 6: Multiple Choice — Intention
+      renderMCGrid('mcIntentionGrid', val.reflectQuestions.intentionOptions, selectedIntention, 'intention');
+    }
+
+    function renderMCGrid(containerId, options, currentSelection, fieldKey) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = options.map((opt, idx) => {
+        const isSelected = currentSelection === opt;
         return `
-          <button type="button" onclick="toggleSelectedValue('${v.id}')"
-            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition-all flex items-center gap-1.5 ${
+          <button type="button" onclick="selectMCChoice('${fieldKey}', ${idx})"
+            class="text-left p-3.5 rounded-xl border text-sm transition-all flex items-start gap-2.5 ${
               isSelected
-                ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-xs'
-                : 'bg-parchment dark:bg-nightBg text-stone-600 dark:text-stone-300 border-stone-200 dark:border-nightBorder hover:border-goldSoft'
+                ? 'bg-emeraldDeep/10 dark:bg-goldSoft/15 border-emeraldDeep dark:border-goldSoft text-emeraldDeep dark:text-stone-100 font-medium shadow-sm'
+                : 'bg-parchment dark:bg-nightBg/70 border-stone-200 dark:border-nightBorder text-stone-700 dark:text-stone-300 hover:border-goldSoft/70'
             }">
-            <span>${v.name}</span>
-            <span class="font-serif italic text-xs ${isSelected ? 'text-goldSoft' : 'text-stone-400'}">${v.transliteration}</span>
+            <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 text-[11px] ${
+              isSelected
+                ? 'bg-emeraldDeep dark:bg-goldSoft border-emeraldDeep dark:border-goldSoft text-white dark:text-nightBg'
+                : 'border-stone-300 dark:border-stone-600'
+            }">
+              ${isSelected ? '✓' : ''}
+            </span>
+            <span class="leading-snug">${escapeHtml(opt)}</span>
           </button>
         `;
       }).join('');
     }
 
-    window.toggleSelectedValue = function(id) {
-      if (selectedValueIds.includes(id)) {
-        if (selectedValueIds.length > 1) {
-          selectedValueIds = selectedValueIds.filter(v => v !== id);
-        }
-      } else {
-        selectedValueIds.push(id);
-      }
-      renderValueSelector();
+    window.selectValueForCheckIn = function(valId) {
+      selectedValueId = valId;
+      // Clear previous multiple choice answers when switching moral value
+      selectedLivedUp = '';
+      selectedTested = '';
+      selectedIntention = '';
+      renderCheckInControls();
     };
 
-    window.handleSaveReflection = async function(e) {
-      e.preventDefault();
-      const date = document.getElementById('entryDate').value || getTodayISO();
-      const livedUp = document.getElementById('promptLivedUp').value.trim();
-      const slipped = document.getElementById('promptSlipped').value.trim();
-      const intention = document.getElementById('promptIntention').value.trim();
-      const notes = document.getElementById('promptNotes').value.trim();
+    window.selectAlignment = function(level) {
+      selectedAlignment = level;
+      renderCheckInControls();
+    };
 
-      if (!livedUp && !slipped && !intention && !notes) {
-        showToast('Write a brief note in at least one prompt before saving.');
-        return;
+    window.toggleContextChip = function(ctx) {
+      if (selectedContexts.has(ctx)) {
+        selectedContexts.delete(ctx);
+      } else {
+        selectedContexts.add(ctx);
       }
+      renderCheckInControls();
+    };
 
-      const valuesToSave = selectedValueIds.length > 0 ? [...selectedValueIds] : [weeklyFocusId];
-      const payload = {
-        date,
-        valueIds: valuesToSave,
-        livedUp,
-        slipped,
-        intention,
-        notes,
-        updatedAt: Date.now()
-      };
+    window.selectMCChoice = function(fieldKey, optionIdx) {
+      const val = MORAL_VALUES.find(v => v.id === selectedValueId) || MORAL_VALUES[0];
+      if (fieldKey === 'livedUp') {
+        const chosen = val.reflectQuestions.livedUpOptions[optionIdx];
+        selectedLivedUp = (selectedLivedUp === chosen) ? '' : chosen;
+      } else if (fieldKey === 'tested') {
+        const chosen = val.reflectQuestions.testedOptions[optionIdx];
+        selectedTested = (selectedTested === chosen) ? '' : chosen;
+      } else if (fieldKey === 'intention') {
+        const chosen = val.reflectQuestions.intentionOptions[optionIdx];
+        selectedIntention = (selectedIntention === chosen) ? '' : chosen;
+      }
+      renderCheckInControls();
+    };
 
-      const saveBtn = document.getElementById('saveReflectionBtn');
-      saveBtn.disabled = true;
-
-      try {
-        if (editingEntryId) {
-          if (isFirebaseReady && currentUser && db) {
-            const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'reflections', editingEntryId);
-            await updateDoc(docRef, payload);
-          } else {
-            const idx = reflections.findIndex(r => r.id === editingEntryId);
-            if (idx !== -1) reflections[idx] = { ...reflections[idx], ...payload };
-            renderAll();
-          }
-          showToast('Reflection updated.');
-          cancelEdit();
-        } else {
-          payload.createdAt = Date.now();
-          if (isFirebaseReady && currentUser && db) {
-            const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'reflections');
-            await addDoc(colRef, payload);
-          } else {
-            reflections.unshift({ id: 'local-' + Date.now(), ...payload });
-            renderAll();
-          }
-          showToast('Reflection saved to your journal.');
-          resetForm();
-        }
-      } catch (err) {
-        console.error('Failed to save reflection:', err);
-        showToast('Could not save reflection. Please try again.');
-      } finally {
-        saveBtn.disabled = false;
+    window.toggleOptionalNote = function() {
+      const wrapper = document.getElementById('optionalNoteWrapper');
+      const chevron = document.getElementById('optionalNoteChevron');
+      if (!wrapper) return;
+      const isHidden = wrapper.classList.contains('hidden');
+      wrapper.classList.toggle('hidden');
+      if (chevron) {
+        chevron.style.transform = isHidden ? 'rotate(90deg)' : 'rotate(0deg)';
       }
     };
 
     window.resetForm = function() {
+      editingEntryId = null;
+      selectedValueId = weeklyFocusId;
+      selectedAlignment = 3;
+      selectedContexts = new Set();
+      selectedLivedUp = '';
+      selectedTested = '';
+      selectedIntention = '';
       document.getElementById('entryDate').value = getTodayISO();
-      document.getElementById('promptLivedUp').value = '';
-      document.getElementById('promptSlipped').value = '';
-      document.getElementById('promptIntention').value = '';
       document.getElementById('promptNotes').value = '';
-      selectedValueIds = [weeklyFocusId];
-      renderValueSelector();
+      document.getElementById('formHeading').textContent = 'Guided Daily Check-In';
+      document.getElementById('saveBtnText').textContent = 'Save Check-In';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      renderCheckInControls();
+    };
+
+    window.cancelEdit = function() {
+      resetForm();
+      showToast('Edit cancelled.');
+    };
+
+    window.handleSaveReflection = async function(event) {
+      event.preventDefault();
+      if (!currentUser) return;
+
+      const dateVal = document.getElementById('entryDate').value || getTodayISO();
+      const notesVal = (document.getElementById('promptNotes').value || '').trim();
+
+      const entryPayload = {
+        date: dateVal,
+        valueIds: [selectedValueId],
+        alignment: selectedAlignment,
+        contexts: Array.from(selectedContexts),
+        livedUp: selectedLivedUp,
+        slipped: selectedTested,
+        intention: selectedIntention,
+        notes: notesVal,
+        updatedAt: Date.now()
+      };
+
+      if (useFirebase && !currentUser.isGuest && db) {
+        try {
+          if (editingEntryId) {
+            const refDoc = doc(db, 'users', currentUser.uid, 'reflections', editingEntryId);
+            await updateDoc(refDoc, entryPayload);
+            showToast('Reflection updated.');
+          } else {
+            entryPayload.createdAt = Date.now();
+            const entriesCol = collection(db, 'users', currentUser.uid, 'reflections');
+            await addDoc(entriesCol, entryPayload);
+            showToast('Check-in saved to your journal.');
+          }
+          resetForm();
+        } catch (err) {
+          console.error('Error saving to cloud:', err);
+          showToast('Could not save right now. Please try again.');
+        }
+      } else {
+        if (editingEntryId) {
+          reflections = reflections.map(r => r.id === editingEntryId ? { ...r, ...entryPayload } : r);
+          showToast('Reflection updated.');
+        } else {
+          const newEntry = {
+            id: 'entry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            createdAt: Date.now(),
+            ...entryPayload
+          };
+          reflections.unshift(newEntry);
+          showToast('Check-in saved to your journal.');
+        }
+        reflections.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+        saveLocalUserData();
+        resetForm();
+        renderAll();
+      }
     };
 
     window.startEditEntry = function(id) {
       const entry = reflections.find(r => r.id === id);
       if (!entry) return;
 
-      editingEntryId = id;
-      document.getElementById('formHeading').textContent = 'Edit Reflection';
-      document.getElementById('saveBtnText').textContent = 'Update Reflection';
-      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      editingEntryId = entry.id;
+      selectedValueId = (entry.valueIds && entry.valueIds[0]) ? entry.valueIds[0] : weeklyFocusId;
+      selectedAlignment = entry.alignment || 3;
+      selectedContexts = new Set(entry.contexts || []);
+      selectedLivedUp = entry.livedUp || '';
+      selectedTested = entry.slipped || '';
+      selectedIntention = entry.intention || '';
 
       document.getElementById('entryDate').value = entry.date || getTodayISO();
-      document.getElementById('promptLivedUp').value = entry.livedUp || '';
-      document.getElementById('promptSlipped').value = entry.slipped || '';
-      document.getElementById('promptIntention').value = entry.intention || '';
       document.getElementById('promptNotes').value = entry.notes || '';
-      selectedValueIds = Array.isArray(entry.valueIds) && entry.valueIds.length ? [...entry.valueIds] : [weeklyFocusId];
+      if (entry.notes) {
+        document.getElementById('optionalNoteWrapper').classList.remove('hidden');
+        document.getElementById('optionalNoteChevron').style.transform = 'rotate(90deg)';
+      }
 
-      renderValueSelector();
+      document.getElementById('formHeading').textContent = 'Edit Check-In';
+      document.getElementById('saveBtnText').textContent = 'Update Check-In';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      renderCheckInControls();
       switchTab('reflect');
-    };
-
-    window.cancelEdit = function() {
-      editingEntryId = null;
-      document.getElementById('formHeading').textContent = "Record Today's Reflection";
-      document.getElementById('saveBtnText').textContent = 'Save Reflection';
-      document.getElementById('cancelEditBtn').classList.add('hidden');
-      resetForm();
     };
 
     window.openDeleteModal = function(id) {
@@ -939,34 +1926,262 @@
     };
 
     window.confirmDeleteEntry = async function() {
-      if (!pendingDeleteId) return;
+      if (!pendingDeleteId || !currentUser) return;
       const idToDelete = pendingDeleteId;
       closeDeleteModal();
 
-      try {
-        if (isFirebaseReady && currentUser && db) {
-          const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'reflections', idToDelete);
-          await deleteDoc(docRef);
-        } else {
-          reflections = reflections.filter(r => r.id !== idToDelete);
-          renderAll();
+      if (useFirebase && !currentUser.isGuest && db) {
+        try {
+          await deleteDoc(doc(db, 'users', currentUser.uid, 'reflections', idToDelete));
+          showToast('Reflection deleted.');
+        } catch (err) {
+          console.error('Delete failed:', err);
+          showToast('Could not delete entry.');
         }
-        if (editingEntryId === idToDelete) cancelEdit();
+      } else {
+        reflections = reflections.filter(r => r.id !== idToDelete);
+        saveLocalUserData();
+        renderAll();
         showToast('Reflection deleted.');
-      } catch (err) {
-        console.error('Error deleting entry:', err);
-        showToast('Could not delete entry.');
       }
     };
 
+    window.exportJournalJSON = function() {
+      const exportPayload = {
+        app: 'Muhasabah — Daily Moral Reflection',
+        exportedAt: new Date().toISOString(),
+        weeklyFocusId,
+        completedLessons,
+        reflections
+      };
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `muhasabah-journal-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Journal exported as JSON.');
+    };
+
     // =========================================================================
-    // 7. RENDERING VIEWS
+    // 8. LEARN SECTION (INTERACTIVE LESSONS & SCENARIO QUIZZES)
+    // =========================================================================
+    window.selectLearnValue = function(valId) {
+      activeLearnValueId = valId;
+      renderLearnView();
+    };
+
+    window.openLearnForValue = function(valId) {
+      activeLearnValueId = valId;
+      renderLearnView();
+      switchTab('learn');
+    };
+
+    window.answerQuizOption = function(valId, optionIdx) {
+      quizAnswers[valId] = optionIdx;
+      const val = MORAL_VALUES.find(v => v.id === valId);
+      if (val && val.quiz.options[optionIdx] && val.quiz.options[optionIdx].isBest) {
+        if (!completedLessons.includes(valId)) {
+          completedLessons.push(valId);
+          savePreferences();
+          showToast(`Lesson completed: ${val.name}!`);
+        }
+      }
+      renderLearnView();
+      renderInsights();
+      renderValuesGrid();
+    };
+
+    window.toggleLessonComplete = function(valId) {
+      if (completedLessons.includes(valId)) {
+        completedLessons = completedLessons.filter(id => id !== valId);
+      } else {
+        completedLessons.push(valId);
+      }
+      savePreferences();
+      renderLearnView();
+      renderInsights();
+      renderValuesGrid();
+    };
+
+    function renderLearnView() {
+      // Progress header
+      const count = completedLessons.length;
+      const pct = Math.round((count / MORAL_VALUES.length) * 100);
+      const progText = document.getElementById('learnProgressText');
+      const progBar = document.getElementById('learnProgressBar');
+      if (progText) progText.textContent = `${count} / ${MORAL_VALUES.length} Learned`;
+      if (progBar) progBar.style.width = `${pct}%`;
+
+      // Module Selector Pills
+      const nav = document.getElementById('learnModuleNav');
+      if (nav) {
+        nav.innerHTML = MORAL_VALUES.map((v, idx) => {
+          const isActive = v.id === activeLearnValueId;
+          const isDone = completedLessons.includes(v.id);
+          return `
+            <button type="button" onclick="selectLearnValue('${v.id}')"
+              class="px-3.5 py-2 rounded-xl text-xs font-medium border transition-all flex items-center gap-1.5 ${
+                isActive
+                  ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-sm'
+                  : 'bg-white dark:bg-nightCard text-stone-700 dark:text-stone-300 border-stone-200 dark:border-nightBorder hover:border-goldSoft'
+              }">
+              <span class="opacity-65">${idx + 1}.</span>
+              <span>${v.name}</span>
+              ${isDone ? `<span class="${isActive ? 'text-goldSoft' : 'text-emerald-600 dark:text-goldSoft'} font-bold">✓</span>` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Active Lesson Content
+      const container = document.getElementById('learnLessonContainer');
+      if (!container) return;
+
+      const currentIdx = MORAL_VALUES.findIndex(v => v.id === activeLearnValueId);
+      const val = MORAL_VALUES[currentIdx >= 0 ? currentIdx : 0];
+      const nextVal = MORAL_VALUES[(currentIdx + 1) % MORAL_VALUES.length];
+      const isLearned = completedLessons.includes(val.id);
+      const selectedQuizIdx = quizAnswers[val.id];
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-nightCard rounded-2xl p-6 sm:p-8 border border-stone-200/80 dark:border-nightBorder shadow-sm space-y-6 animate-fade-in">
+          <!-- Lesson Header -->
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-stone-200/70 dark:border-nightBorder">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-goldMuted dark:text-goldSoft">Lesson ${currentIdx + 1} of 10</span>
+              <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-emeraldDeep dark:text-stone-100 mt-1">
+                ${val.name} <span class="italic font-normal text-goldMuted dark:text-goldSoft text-2xl ml-1">— ${val.transliteration}</span>
+              </h3>
+            </div>
+            <div class="text-right">
+              <div class="font-serif text-3xl text-emeraldDeep dark:text-goldSoft leading-none">${val.arabic}</div>
+              <span class="inline-block mt-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full ${
+                isLearned
+                  ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                  : 'bg-parchmentDark dark:bg-nightBg text-stone-500 dark:text-stone-400'
+              }">
+                ${isLearned ? '✓ Lesson Completed' : 'In Progress'}
+              </span>
+            </div>
+          </div>
+
+          <!-- Quranic Anchor Verse -->
+          <div class="bg-parchment dark:bg-nightBg/80 rounded-2xl p-5 border-l-4 border-goldSoft">
+            <p class="font-serif italic text-lg sm:text-xl text-emeraldDeep dark:text-stone-100 leading-relaxed">
+              "${escapeHtml(val.verseText)}"
+            </p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-goldMuted dark:text-goldSoft mt-2">
+              — ${val.verse}
+            </p>
+          </div>
+
+          <!-- Core Teaching -->
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">Core Teaching</h4>
+            <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-relaxed">
+              ${escapeHtml(val.lessonSummary)}
+            </p>
+          </div>
+
+          <!-- Everyday Examples -->
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-3">How It Looks in Everyday Life</h4>
+            <ul class="space-y-2.5">
+              ${val.everydayExamples.map(ex => `
+                <li class="flex items-start gap-2.5 text-sm text-stone-700 dark:text-stone-200">
+                  <span class="w-5 h-5 rounded-full bg-emeraldDeep/10 dark:bg-goldSoft/15 text-emeraldDeep dark:text-goldSoft flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+                  <span class="leading-relaxed">${escapeHtml(ex)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <!-- Common Pitfall vs The Quranic Way -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl p-4 bg-red-50/60 dark:bg-red-950/20 border border-red-200/60 dark:border-red-900/40">
+              <p class="text-xs font-semibold uppercase tracking-wider text-red-700 dark:text-red-300 mb-1">Common Pitfall</p>
+              <p class="text-sm text-stone-700 dark:text-stone-300 leading-relaxed">${escapeHtml(val.pitfall)}</p>
+            </div>
+            <div class="rounded-xl p-4 bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-900/50">
+              <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft mb-1">The Quranic Way</p>
+              <p class="text-sm text-stone-700 dark:text-stone-200 leading-relaxed">${escapeHtml(val.quranicWay)}</p>
+            </div>
+          </div>
+
+          <!-- Practice Scenario Quiz -->
+          <div class="pt-5 border-t border-stone-200/70 dark:border-nightBorder space-y-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-goldMuted dark:text-goldSoft">Practice Scenario</span>
+              <h4 class="font-serif text-xl font-semibold text-emeraldDeep dark:text-stone-100 mt-1">
+                ${escapeHtml(val.quiz.scenario)}
+              </h4>
+            </div>
+
+            <div class="space-y-2.5">
+              ${val.quiz.options.map((opt, idx) => {
+                const isChosen = selectedQuizIdx === idx;
+                let btnClasses = 'bg-parchment dark:bg-nightBg/70 border-stone-200 dark:border-nightBorder text-stone-700 dark:text-stone-200 hover:border-goldSoft';
+                if (isChosen) {
+                  btnClasses = opt.isBest
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-600 text-emerald-900 dark:text-emerald-200 font-medium'
+                    : 'bg-amber-50 dark:bg-amber-950/40 border-amber-500 text-amber-900 dark:text-amber-200 font-medium';
+                }
+                return `
+                  <button type="button" onclick="answerQuizOption('${val.id}', ${idx})"
+                    class="w-full text-left p-4 rounded-xl border text-sm transition-all ${btnClasses}">
+                    <div class="flex items-start gap-2.5">
+                      <span class="font-semibold shrink-0">${String.fromCharCode(65 + idx)}.</span>
+                      <span class="leading-relaxed">${escapeHtml(opt.text)}</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${selectedQuizIdx !== undefined ? `
+              <div class="p-4 rounded-xl text-sm leading-relaxed animate-fade-in ${
+                val.quiz.options[selectedQuizIdx].isBest
+                  ? 'bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-900 text-emerald-900 dark:text-emerald-200'
+                  : 'bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200'
+              }">
+                ${escapeHtml(val.quiz.options[selectedQuizIdx].feedback)}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Lesson Footer Actions -->
+          <div class="pt-4 border-t border-stone-100 dark:border-nightBorder flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="toggleLessonComplete('${val.id}')"
+              class="px-4 py-2 rounded-xl text-xs font-medium border border-stone-200 dark:border-nightBorder text-stone-600 dark:text-stone-300 hover:border-goldSoft transition-colors">
+              ${isLearned ? 'Mark as Unread' : 'Mark Lesson as Learned'}
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="reflectOnValue('${val.id}')"
+                class="px-4 py-2 rounded-xl text-xs font-medium border border-emeraldDeep dark:border-goldSoft text-emeraldDeep dark:text-goldSoft hover:bg-emeraldDeep/5 transition-colors">
+                Reflect on ${val.name}
+              </button>
+              <button type="button" onclick="selectLearnValue('${nextVal.id}')"
+                class="px-5 py-2 rounded-xl text-xs font-medium bg-emeraldDeep hover:bg-emeraldMid text-white transition-colors">
+                Next: ${nextVal.name} &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. RENDERING VIEWS (WEEKLY FOCUS, 10 VALUES, JOURNAL, INSIGHTS)
     // =========================================================================
     function getCountsByValue() {
       const counts = {};
-      MORAL_VALUES.forEach(v => counts[v.id] = 0);
-      reflections.forEach(entry => {
-        (entry.valueIds || []).forEach(vid => {
+      MORAL_VALUES.forEach(v => { counts[v.id] = 0; });
+      reflections.forEach(r => {
+        (r.valueIds || []).forEach(vid => {
           if (counts[vid] !== undefined) counts[vid]++;
         });
       });
@@ -974,76 +2189,91 @@
     }
 
     function renderWeeklyFocus() {
-      const val = MORAL_VALUES.find(v => v.id === weeklyFocusId) || MORAL_VALUES[0];
-      document.getElementById('focusTitle').innerHTML =
-        `${val.name} <span class="italic font-normal text-goldMuted dark:text-goldSoft text-xl sm:text-2xl ml-1">— ${val.transliteration}</span>`;
-      document.getElementById('focusVerse').textContent = val.verse;
-      document.getElementById('focusDesc').textContent = val.description;
-      document.getElementById('focusPractice').textContent = val.dailyPractice;
+      const v = MORAL_VALUES.find(m => m.id === weeklyFocusId) || MORAL_VALUES[0];
+      const titleEl = document.getElementById('focusTitle');
+      const verseEl = document.getElementById('focusVerse');
+      const descEl = document.getElementById('focusDesc');
+      const pracEl = document.getElementById('focusPractice');
+
+      if (titleEl) {
+        titleEl.innerHTML = `${v.name} <span class="italic font-normal text-goldMuted dark:text-goldSoft text-xl sm:text-2xl ml-1">— ${v.transliteration}</span>`;
+      }
+      if (verseEl) verseEl.textContent = v.verse;
+      if (descEl) descEl.textContent = v.description;
+      if (pracEl) pracEl.textContent = v.dailyPractice;
     }
 
-    window.setWeeklyFocus = function(id) {
-      weeklyFocusId = id;
-      if (!editingEntryId) {
-        selectedValueIds = [id];
-      }
+    window.setWeeklyFocus = function(valId) {
+      weeklyFocusId = valId;
+      selectedValueId = valId;
       savePreferences();
       renderAll();
-      const val = MORAL_VALUES.find(v => v.id === id);
-      showToast(`${val.name} (${val.transliteration}) set as Weekly Focus.`);
+      const v = MORAL_VALUES.find(m => m.id === valId);
+      showToast(`Weekly focus set to ${v ? v.name : 'selected value'}.`);
     };
 
-    window.reflectOnValue = function(id) {
-      if (editingEntryId) cancelEdit();
-      selectedValueIds = [id];
-      renderValueSelector();
+    window.reflectOnValue = function(valId) {
+      selectedValueId = valId;
+      selectedLivedUp = '';
+      selectedTested = '';
+      selectedIntention = '';
+      renderCheckInControls();
       switchTab('reflect');
     };
 
     function renderValuesGrid() {
-      const counts = getCountsByValue();
       const grid = document.getElementById('valuesGrid');
+      if (!grid) return;
+      const counts = getCountsByValue();
 
-      grid.innerHTML = MORAL_VALUES.map((v, index) => {
+      grid.innerHTML = MORAL_VALUES.map(v => {
         const isFocus = v.id === weeklyFocusId;
+        const isLearned = completedLessons.includes(v.id);
         const count = counts[v.id] || 0;
+
         return `
           <div class="bg-white dark:bg-nightCard rounded-2xl p-6 border ${
-            isFocus ? 'border-goldSoft ring-1 ring-goldSoft/30' : 'border-stone-200/80 dark:border-nightBorder'
-          } shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+            isFocus ? 'border-goldSoft ring-1 ring-goldSoft/40' : 'border-stone-200/80 dark:border-nightBorder'
+          } shadow-sm flex flex-col justify-between">
             <div>
-              <div class="flex items-start justify-between gap-3 mb-2">
+              <div class="flex items-start justify-between gap-2 mb-2">
                 <div>
-                  <span class="text-[11px] font-semibold uppercase tracking-widest text-stone-400">${String(index + 1).padStart(2, '0')} &middot; ${v.verse}</span>
-                  <h3 class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100 mt-0.5">
-                    ${v.name} <span class="italic font-normal text-goldMuted dark:text-goldSoft text-xl">— ${v.transliteration}</span>
+                  <h3 class="font-serif text-2xl font-semibold text-emeraldDeep dark:text-stone-100 leading-tight">
+                    ${v.name}
                   </h3>
+                  <p class="text-xs text-goldMuted dark:text-goldSoft font-medium mt-0.5">
+                    ${v.transliteration} • ${v.verse}
+                  </p>
                 </div>
-                <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-parchmentDark dark:bg-nightBg text-stone-600 dark:text-stone-300">
-                  ${count} ${count === 1 ? 'entry' : 'entries'}
-                </span>
+                <div class="text-right shrink-0">
+                  <div class="font-serif text-xl text-emeraldDeep/80 dark:text-goldSoft/90">${v.arabic}</div>
+                  <span class="text-[11px] text-stone-400">${count} ${count === 1 ? 'entry' : 'entries'}${isLearned ? ' • ✓ Learned' : ''}</span>
+                </div>
               </div>
               <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
                 ${v.description}
               </p>
               <div class="bg-parchment dark:bg-nightBg/70 rounded-xl p-3.5 border border-stone-200/60 dark:border-nightBorder mb-5">
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft mb-1">Daily Practice</p>
-                <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">${v.dailyPractice}</p>
+                <p class="text-xs text-stone-700 dark:text-stone-200 leading-relaxed">${v.dailyPractice}</p>
               </div>
             </div>
-
-            <div class="flex items-center gap-2.5 pt-2 border-t border-stone-100 dark:border-nightBorder">
+            <div class="flex items-center gap-2 pt-2 border-t border-stone-100 dark:border-nightBorder">
+              <button onclick="openLearnForValue('${v.id}')"
+                class="py-2 px-3 rounded-xl text-xs font-medium border border-stone-200 dark:border-nightBorder text-stone-600 dark:text-stone-300 hover:border-goldSoft hover:text-emeraldDeep dark:hover:text-goldSoft transition-colors">
+                Learn
+              </button>
               <button onclick="setWeeklyFocus('${v.id}')"
                 class="flex-1 py-2 px-3 rounded-xl text-xs font-medium border transition-colors ${
                   isFocus
                     ? 'bg-goldSoft/15 border-goldSoft text-goldMuted dark:text-goldSoft cursor-default'
                     : 'border-stone-200 dark:border-nightBorder text-stone-600 dark:text-stone-300 hover:border-goldSoft hover:text-emeraldDeep dark:hover:text-goldSoft'
                 }">
-                ${isFocus ? '★ Weekly Focus' : 'Set as Weekly Focus'}
+                ${isFocus ? '★ Focus' : 'Set Focus'}
               </button>
               <button onclick="reflectOnValue('${v.id}')"
                 class="flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-emeraldDeep hover:bg-emeraldMid text-white transition-colors">
-                Reflect on This
+                Reflect
               </button>
             </div>
           </div>
@@ -1053,7 +2283,7 @@
 
     function populateFilterDropdown() {
       const select = document.getElementById('journalFilter');
-      if (select.options.length > 1) return;
+      if (!select || select.options.length > 1) return;
       MORAL_VALUES.forEach(v => {
         const opt = document.createElement('option');
         opt.value = v.id;
@@ -1073,6 +2303,7 @@
 
     window.renderJournal = function() {
       const list = document.getElementById('journalList');
+      if (!list) return;
       const query = (document.getElementById('journalSearch').value || '').toLowerCase().trim();
       const filterVal = document.getElementById('journalFilter').value;
 
@@ -1088,7 +2319,7 @@
           })
           .join(' ');
 
-        const searchable = `${entry.livedUp || ''} ${entry.slipped || ''} ${entry.intention || ''} ${entry.notes || ''} ${valueNames}`.toLowerCase();
+        const searchable = `${entry.livedUp || ''} ${entry.slipped || ''} ${entry.intention || ''} ${entry.notes || ''} ${(entry.contexts || []).join(' ')} ${valueNames}`.toLowerCase();
         return searchable.includes(query);
       });
 
@@ -1098,12 +2329,12 @@
             <p class="font-serif text-2xl text-emeraldDeep dark:text-stone-200">No reflections found</p>
             <p class="text-sm text-stone-500 dark:text-stone-400 mt-1.5 max-w-md mx-auto">
               ${reflections.length === 0
-                ? 'Begin your nightly muhasabah by recording your first reflection.'
+                ? 'Begin your nightly muhasabah by completing your first guided check-in.'
                 : 'Try adjusting your search or moral value filter.'}
             </p>
             ${reflections.length === 0 ? `
               <button onclick="switchTab('reflect')" class="mt-5 px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-medium transition-colors">
-                Write First Reflection
+                Start First Check-In
               </button>
             ` : ''}
           </div>
@@ -1119,7 +2350,11 @@
           return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emeraldDeep/10 dark:bg-goldSoft/15 text-emeraldDeep dark:text-goldSoft">${v.name}</span>`;
         }).join('');
 
-        const previewText = entry.livedUp || entry.intention || entry.notes || entry.slipped || '';
+        const previewText = entry.livedUp || entry.intention || entry.notes || entry.slipped || 'Completed daily check-in';
+        const alignmentObj = ALIGNMENT_LEVELS.find(a => a.value === entry.alignment);
+        const contextBadges = (entry.contexts || []).map(c =>
+          `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-parchmentDark dark:bg-nightBg text-stone-600 dark:text-stone-300">${escapeHtml(c)}</span>`
+        ).join('');
 
         return `
           <article class="bg-white dark:bg-nightCard rounded-2xl p-5 sm:p-6 border border-stone-200/80 dark:border-nightBorder shadow-sm transition-all">
@@ -1128,6 +2363,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-serif text-lg font-semibold text-emeraldDeep dark:text-stone-100">${formatDisplayDate(entry.date)}</span>
                   <div class="flex flex-wrap gap-1.5">${valueBadges}</div>
+                  ${alignmentObj ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-goldSoft/15 text-goldMuted dark:text-goldSoft">Alignment: ${alignmentObj.value}/5 (${alignmentObj.label})</span>` : ''}
                 </div>
                 ${!isExpanded ? `
                   <p class="text-sm text-stone-600 dark:text-stone-300 line-clamp-2 leading-relaxed">
@@ -1151,6 +2387,12 @@
 
             ${isExpanded ? `
               <div class="mt-5 pt-5 border-t border-stone-100 dark:border-nightBorder space-y-4 animate-fade-in">
+                ${contextBadges ? `
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-stone-400 mr-1">Context:</span>
+                    ${contextBadges}
+                  </div>
+                ` : ''}
                 ${entry.livedUp ? `
                   <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep dark:text-goldSoft mb-1">Where I lived up to this value</p>
@@ -1171,7 +2413,7 @@
                 ` : ''}
                 ${entry.notes ? `
                   <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">Additional Notes &amp; Gratitude</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1">Personal Note &amp; Gratitude</p>
                     <p class="text-sm text-stone-700 dark:text-stone-200 whitespace-pre-line leading-relaxed">${escapeHtml(entry.notes)}</p>
                   </div>
                 ` : ''}
@@ -1193,7 +2435,6 @@
       let cursor = new Date(today - offset);
 
       const todayStr = cursor.toISOString().split('T')[0];
-      // If no reflection today yet, check if yesterday has one so streak doesn't prematurely show 0
       if (!uniqueDates.has(todayStr)) {
         cursor.setDate(cursor.getDate() - 1);
       }
@@ -1219,9 +2460,11 @@
 
       document.getElementById('statTotal').textContent = total;
       document.getElementById('statStreak').innerHTML = `${streak} <span class="text-lg font-sans font-normal text-stone-400">${streak === 1 ? 'day' : 'days'}</span>`;
+      document.getElementById('statLessons').innerHTML = `${completedLessons.length} <span class="text-lg font-sans font-normal text-stone-400">/ 10</span>`;
       document.getElementById('statExplored').innerHTML = `${explored} <span class="text-lg font-sans font-normal text-stone-400">/ 10</span>`;
 
       const breakdown = document.getElementById('insightsBreakdown');
+      if (!breakdown) return;
       breakdown.innerHTML = MORAL_VALUES.map(v => {
         const count = counts[v.id] || 0;
         const widthPct = count === 0 ? 0 : Math.max(6, Math.round((count / maxCount) * 100));
@@ -1248,22 +2491,22 @@
 
     function renderAll() {
       renderWeeklyFocus();
-      renderValueSelector();
+      renderCheckInControls();
+      renderLearnView();
       renderValuesGrid();
       renderJournal();
       renderInsights();
     }
 
     // =========================================================================
-    // 8. INITIALIZATION
+    // 10. INITIALIZATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('entryDate').value = getTodayISO();
       populateFilterDropdown();
       updateTimerUI();
       switchTab('reflect');
-      renderAll();
-      initFirebase();
+      initStorageAndAuth();
     });
   </script>
 </body>
